@@ -127,6 +127,9 @@ try {
 
   if (error.code === "ERR_ASSERTION") {
     console.error("Stored data does not match the expected local record.");
+  } else if (error instanceof Error && error.message) {
+    // Connection strings can appear in driver errors; never print them.
+    console.error("Reason:", error.message.replace(/[a-z][a-z0-9+.-]*:\/\/\S+/giu, "[redacted URL]"));
   }
 
   process.exitCode = 1;
