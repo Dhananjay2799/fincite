@@ -48,6 +48,19 @@ flowchart TD
 
 The default bridge uses hybrid retrieval over the existing corpus, ranks complete paragraph/list units from the top five chunks, and returns up to three source excerpts. Whole units over the reranker token budget are skipped, never truncated. Its relevance threshold is development-calibrated, not a correctness guarantee. No generative model is started by the default launcher. The optional generated mode uses the local Qwen GGUF and checks citation IDs without proving factual support.
 
+## Evaluation on 139 new questions (live site)
+
+On 2 December 2026 the live site was asked 139 new questions that had never been used in development: 111 that a CFPB article answers and 28 that none does.
+
+| Check | Result |
+| --- | ---: |
+| Answerable: an expected article among the sources shown | 93 / 111 (83.8%) |
+| Answerable: an expected article shown first | 81 / 111 (73.0%) |
+| Answerable: declined although an article answers it | 8 / 111 (7.2%) |
+| Should refuse: correctly declined | 15 / 28 (53.6%) |
+
+Finding the right article works for most everyday questions; declining questions the corpus cannot answer is the main weakness. The questions and labels were written and checked by an AI assistant, not reviewed by a human, and only the article shown and the decline decision are scored, not answer correctness. So this is a development evaluation, not the formal held-out test described below. [Method, misses and limits](docs/source-eval-v1.md).
+
 ## Corpus expansion comparison
 
 The corpus grew from 8 to 163 articles without changing the extractor, retrieval or selection policy. On 59 development questions run through the hosted responder against a local stand-in database:
@@ -169,9 +182,10 @@ Notebooks, dataset manifests, configurations and raw results live in `training/`
 
 ## Remaining work
 
+- Decline questions the corpus cannot answer more reliably: the v1 evaluation showed excerpts for 13 of 28 such questions.
 - Improve excerpt relevance and completeness; evaluate generated explanations independently before enabling them by default.
 - Review candidate data and check semantic overlap across splits.
-- Build an independently reviewed held-out test set with more articles and questions.
+- Build an independently reviewed held-out test set. The 139 v1 evaluation questions can serve if a human reviews them before anything is tuned on their results.
 - Measure unsupported-answer rate, answer coverage, false refusals and citation support together.
 - Complete clean-machine artifact restoration and the presentation demo.
 
