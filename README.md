@@ -176,3 +176,7 @@ Notebooks, dataset manifests, configurations and raw results live in `training/`
 - Complete clean-machine artifact restoration and the presentation demo.
 
 The engineering result so far is a functioning pipeline with reproducible development comparisons and documented regressions. A claim that FinCite reduces hallucinations remains unproven.
+
+## License
+
+The code is released under the [MIT License](LICENSE). The Ask CFPB articles in the corpus are published by the Consumer Financial Protection Bureau; FinCite links each excerpt to its source page and does not claim them under this license.

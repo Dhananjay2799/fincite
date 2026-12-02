@@ -1,5 +1,6 @@
 ﻿import { isChatAnswer, type ChatFailure } from "@/lib/chat-types";
 import { clientKey, hostedRateLimiter } from "@/lib/server/rate-limit.mjs";
+import { toPublicAnswer } from "@/lib/server/public-response.mjs";
 export const runtime = "nodejs";
 export const maxDuration = 180;
 const fail = (status: number, code: string, message: string) => Response.json(
@@ -38,7 +39,8 @@ export async function POST(request: Request) {
         signal: AbortSignal.any([request.signal, AbortSignal.timeout(170000)])
       });
       if (!isChatAnswer(result)) return fail(502, "INVALID_RESPONSE", "The source excerpt format could not be verified.");
-      return Response.json(result, { headers: { "Cache-Control": "no-store" } });
+      // The public deployment returns only rendered fields; local hosted-mode runs keep diagnostics.
+      return Response.json(process.env.VERCEL === "1" ? toPublicAnswer(result) : result, { headers: { "Cache-Control": "no-store" } });
     } catch (cause) {
       const status = cause && typeof cause === "object" && "status" in cause ? cause.status : undefined;
       console.error("Hosted excerpt request failed", { status: typeof status === "number" ? status : 503 });
