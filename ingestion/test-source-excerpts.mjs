@@ -41,7 +41,8 @@ test("low relevance and empty retrieval produce an explicitly limited search res
   const result = renderExcerpts([p], units, score(units, -10));
   assert.equal(result.disposition, "evidence_limited");
   assert.deepEqual(result.sources, []);
-  assert.match(result.answer, /No sufficiently relevant source excerpt/);
+  assert.match(result.answer, /didn't find a passage in its CFPB articles/);
+  assert.match(result.warnings[0], /doesn't mean the CFPB has no guidance/);
   const empty = await answerWithExcerpts("Question?", { retrieve: async () => [], buildUnits: buildEvidenceUnits,
     rank: async () => { throw new Error("Ranker must not be called"); } });
   assert.equal(empty.generation_attempts, 0);

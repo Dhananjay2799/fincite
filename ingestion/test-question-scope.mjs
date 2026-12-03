@@ -64,7 +64,7 @@ test("an in-scope question still searches and reports its scope", async () => {
     retrieve: async () => { searched = true; return []; }, buildUnits: buildEvidenceUnits, rank: async () => [] });
   assert.equal(searched, true);
   assert.equal(result.question_scope.in_scope, true);
-  assert.match(result.answer, /No sufficiently relevant source excerpt/u);
+  assert.match(result.answer, /didn't find a passage in its CFPB articles/u);
 });
 
 test("invalid questions are refused", () => {
