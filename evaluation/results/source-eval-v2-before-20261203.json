@@ -1,0 +1,2022 @@
+{
+  "purpose": "automatic_source_and_refusal_evaluation",
+  "status": "complete",
+  "base_url": "https://fincite-rouge.vercel.app",
+  "deployed_commit": "2939de3",
+  "questions_path": "evaluation/datasets/source-eval-v2.jsonl",
+  "questions_sha256": "15e8ab8d91aed7c60b615f26b2921884526e32209b30fcd845a1e54a66529628",
+  "corpus_manifest_sha256": "927f65989471e82e3442eb459c7d34d760aeb162a5959fb131408d901f2aa849",
+  "started_at": "2026-12-03T20:57:21.966Z",
+  "results": [
+    {
+      "question_id": "eval-v2-001",
+      "http_status": 200,
+      "elapsed_ms": 9759,
+      "ok": true,
+      "response": {
+        "answer": "To calculate the APR, the interest rate and fees are compared to the amount you borrow and the number of days of the loan, then divided by 365 (one year). For example, if your payday lender were to charge you a $15 fee once per year for every $100 borrowed, that would be a simple interest rate of 15 percent. But if you’re required to repay the loan in two weeks, that 15-percent finance charge equates to an APR of almost 400 percent because of the very short term. [cfpb-1625]\n\nIf you take out a payday loan, you will likely be charged a fee of between $10 and $30 for every $100 borrowed. A $15 per $100 fee is typical. So, if you have an emergency and need $300 today, you would have to pay back $345 in a couple of weeks, assuming a fee of $15 per $100 borrowed. If your budget is already tight, that may be hard to do. In those states that do not ban or limit renewals or rollovers,the payday lender may encourage you to pay just the fee and extend the loan another few weeks. In that case, you would spend $45 and still owe $345 when the extension is over – that means you’re spending $90 to borrow $300 for one month. [cfpb-1583]",
+        "disposition": "answer",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "Source wording copied exactly. These excerpts may not fully answer your question. General guidance cannot determine account-specific decisions or future outcomes."
+        ],
+        "sources": [
+          {
+            "id": "cfpb-1625",
+            "title": "What is an annual percentage rate (APR) and why is it higher than the interest rate for my payday loan?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-an-annual-percentage-rate-apr-and-why-is-it-higher-than-the-interest-rate-for-my-payday-loan-en-1625/",
+            "quote": "To calculate the APR, the interest rate and fees are compared to the amount you borrow and the number of days of the loan, then divided by 365 (one year). For example, if your payday lender were to charge you a $15 fee once per year for every $100 borrowed, that would be a simple interest rate of 15 percent. But if you’re required to repay the loan in two weeks, that 15-percent finance charge equates to an APR of almost 400 percent because of the very short term.",
+            "cited": true
+          },
+          {
+            "id": "cfpb-1583",
+            "title": "Should I get a payday loan if I need money now?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/should-i-get-a-payday-loan-if-i-need-money-now-en-1583/",
+            "quote": "If you take out a payday loan, you will likely be charged a fee of between $10 and $30 for every $100 borrowed. A $15 per $100 fee is typical. So, if you have an emergency and need $300 today, you would have to pay back $345 in a couple of weeks, assuming a fee of $15 per $100 borrowed. If your budget is already tight, that may be hard to do. In those states that do not ban or limit renewals or rollovers,the payday lender may encourage you to pay just the fee and extend the loan another few weeks. In that case, you would spend $45 and still owe $345 when the extension is over – that means you’re spending $90 to borrow $300 for one month.",
+            "cited": true
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "eval-v2-002",
+      "http_status": 200,
+      "elapsed_ms": 3406,
+      "ok": true,
+      "response": {
+        "answer": "Unlike a regular credit card, a medical credit card is used only to pay for medical services. Traditionally, these cards were used to help cover procedures insurance didn’t cover – such as hearing exams, dental care, or cosmetic procedures – but over the years, they’ve been expanded to cover other healthcare charges for treatments received in hospitals or from other providers. [cfpb-1827]\n\nIf you decide to use a credit card or payment plan to pay your medical bills, take note of how your options vary and might impact how much you are charged:\n\n- Services covered: Some medical credit products can only be used for “elective” procedures, or those not labeled medically necessary, but some can be used more broadly for various medical expenses. Some only cover dental, vision, hearing, and/or veterinary services. Check to make sure your financing option can be used for your desired medical service.\n\n- Provider partnerships: Some payment products can only be used at certain providers, while others can be used at a variety of medical providers and hospitals. If you are looking into financial products not explicitly recommended by your medical provider, confirm it is accepted by your provider.\n\n- Continued use and family coverage: Some products function as a general-purpose credit card, and you can continue using your card for any approved services after approval. Similar cards might also cover care for your family.\n\n- Interest rates: The interest rate generally varies with each option. Take note of when interest rates start accruing and if your plan offers a fixed or variable APR, or if it charges compounding interest. Additionally, a low or zero-percent APR could signal a “deferred interest promotion,” discussed below. [cfpb-1827]",
+        "disposition": "answer",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "Source wording copied exactly. These excerpts may not fully answer your question. General guidance cannot determine account-specific decisions or future outcomes."
+        ],
+        "sources": [
+          {
+            "id": "cfpb-1827",
+            "title": "What should I know about medical credit cards and payment plans for medical bills?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/what-should-i-know-about-medical-credit-cards-and-payment-plans-for-medical-bills-en-1827/",
+            "quote": "Unlike a regular credit card, a medical credit card is used only to pay for medical services. Traditionally, these cards were used to help cover procedures insurance didn’t cover – such as hearing exams, dental care, or cosmetic procedures – but over the years, they’ve been expanded to cover other healthcare charges for treatments received in hospitals or from other providers.\n\nIf you decide to use a credit card or payment plan to pay your medical bills, take note of how your options vary and might impact how much you are charged:\n\n- Services covered: Some medical credit products can only be used for “elective” procedures, or those not labeled medically necessary, but some can be used more broadly for various medical expenses. Some only cover dental, vision, hearing, and/or veterinary services. Check to make sure your financing option can be used for your desired medical service.\n\n- Provider partnerships: Some payment products can only be used at certain providers, while others can be used at a variety of medical providers and hospitals. If you are looking into financial products not explicitly recommended by your medical provider, confirm it is accepted by your provider.\n\n- Continued use and family coverage: Some products function as a general-purpose credit card, and you can continue using your card for any approved services after approval. Similar cards might also cover care for your family.\n\n- Interest rates: The interest rate generally varies with each option. Take note of when interest rates start accruing and if your plan offers a fixed or variable APR, or if it charges compounding interest. Additionally, a low or zero-percent APR could signal a “deferred interest promotion,” discussed below.",
+            "cited": true
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "eval-v2-003",
+      "http_status": 200,
+      "elapsed_ms": 3250,
+      "ok": true,
+      "response": {
+        "answer": "If you can't pay a medical bill, first make sure you owe the amount charged. Review the bill for errors, check that your health insurance was applied correctly, and see whether you qualify for financial assistance or charity care. You may also have protections under federal or state law that reduce what you owe as well as provide protections from debt collection and credit reporting. [cfpb-2125]",
+        "disposition": "answer",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "Source wording copied exactly. These excerpts may not fully answer your question. General guidance cannot determine account-specific decisions or future outcomes."
+        ],
+        "sources": [
+          {
+            "id": "cfpb-2125",
+            "title": "What should I do if I can’t pay a medical bill?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/what-should-i-do-if-i-cant-pay-a-medical-bill-en-2125/",
+            "quote": "If you can't pay a medical bill, first make sure you owe the amount charged. Review the bill for errors, check that your health insurance was applied correctly, and see whether you qualify for financial assistance or charity care. You may also have protections under federal or state law that reduce what you owe as well as provide protections from debt collection and credit reporting.",
+            "cited": true
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "eval-v2-004",
+      "http_status": 200,
+      "elapsed_ms": 3283,
+      "ok": true,
+      "response": {
+        "answer": "If you were told that you do not have to pay interest on the purchase if the purchase is paid in full within 12 months, your card has a deferred interest plan. It’s important to understand how deferred interest works. Otherwise, you could end up having to pay the interest you thought you were deferring. [cfpb-40]",
+        "disposition": "answer",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "Source wording copied exactly. These excerpts may not fully answer your question. General guidance cannot determine account-specific decisions or future outcomes."
+        ],
+        "sources": [
+          {
+            "id": "cfpb-40",
+            "title": "I got a credit card promising no interest for a purchase if I pay in full within 12 months. How does this work?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/i-got-a-credit-card-promising-no-interest-for-a-purchase-if-i-pay-in-full-within-12-months-how-does-this-work-en-40/",
+            "quote": "If you were told that you do not have to pay interest on the purchase if the purchase is paid in full within 12 months, your card has a deferred interest plan. It’s important to understand how deferred interest works. Otherwise, you could end up having to pay the interest you thought you were deferring.",
+            "cited": true
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "eval-v2-005",
+      "http_status": 200,
+      "elapsed_ms": 2955,
+      "ok": true,
+      "response": {
+        "answer": "If your card has a grace period, you can avoid paying interest on purchases if you pay off your card balance in full each month by the due date. When you pay less than the full balance but more than the minimum required, the card issuer must generally apply the amount you pay over the minimum first to the balance with the highest interest rate and any remaining portion to the other balances in descending order based on the applicable interest rate. It is generally up to the card issuer to decide to which balance it will apply the minimum amount portion of your total payment. [cfpb-51]\n\nIf your card gives a grace period and you are not carrying a balance, then you can avoid paying interest on new purchases if you pay your balance in full by the due date. If you lose your grace period by not paying your balance in full by the due date, you will be charged interest on the unpaid portion of the balance. You will also be charged interest on purchases in the new billing cycle starting on the date each purchase is made. [cfpb-47]\n\nFor example, you may also be able to lower your interest rate by consistently making your payments on time. If your rate increased because you were more than 60 days late in making a payment, the card issuer must reinstate your old interest rate if you make six consecutive on-time payments of your minimum balance after the effective date of the increase. [cfpb-69]",
+        "disposition": "answer",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "Source wording copied exactly. These excerpts may not fully answer your question. General guidance cannot determine account-specific decisions or future outcomes."
+        ],
+        "sources": [
+          {
+            "id": "cfpb-51",
+            "title": "How does my credit card company calculate the amount of interest I owe?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/how-does-my-credit-card-company-calculate-the-amount-of-interest-i-owe-en-51/",
+            "quote": "If your card has a grace period, you can avoid paying interest on purchases if you pay off your card balance in full each month by the due date. When you pay less than the full balance but more than the minimum required, the card issuer must generally apply the amount you pay over the minimum first to the balance with the highest interest rate and any remaining portion to the other balances in descending order based on the applicable interest rate. It is generally up to the card issuer to decide to which balance it will apply the minimum amount portion of your total payment.",
+            "cited": true
+          },
+          {
+            "id": "cfpb-47",
+            "title": "What is a grace period for a credit card?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-grace-period-for-a-credit-card-en-47/",
+            "quote": "If your card gives a grace period and you are not carrying a balance, then you can avoid paying interest on new purchases if you pay your balance in full by the due date. If you lose your grace period by not paying your balance in full by the due date, you will be charged interest on the unpaid portion of the balance. You will also be charged interest on purchases in the new billing cycle starting on the date each purchase is made.",
+            "cited": true
+          },
+          {
+            "id": "cfpb-69",
+            "title": "When can my credit card company increase my interest rate?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/when-can-my-credit-card-company-increase-my-interest-rate-what-can-i-do-to-get-the-rate-back-down-en-69/",
+            "quote": "For example, you may also be able to lower your interest rate by consistently making your payments on time. If your rate increased because you were more than 60 days late in making a payment, the card issuer must reinstate your old interest rate if you make six consecutive on-time payments of your minimum balance after the effective date of the increase.",
+            "cited": true
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "eval-v2-006",
+      "http_status": 200,
+      "elapsed_ms": 10840,
+      "ok": true,
+      "response": {
+        "answer": "You should let your credit card company know if your payment does not show on your statement. You can call the card company to try and resolve the issue quickly. However, in order to protect your rights you must send a written billing error notice to the card issuer. You should send the written notice within 60 days of receiving the statement that should have reflected the payment. [cfpb-77]\n\nIf you didn’t receive your monthly statement but should have, notify your credit card company. You should also file a written billing error notice with the card company, and the company can provide information on where to send this notice. [cfpb-43]\n\nTo protect your rights you must also send a written billing error notice to the card company within 60 calendar days after the charge appeared on your statement. After receiving the notice, the company has 30 days to send you a letter confirming they received your billing dispute, unless they’ve completed required billing error resolution procedures within that time. Be sure to keep copies for your records. Write down the dates you make follow-up calls and keep this information together in a file. [cfpb-61]",
+        "disposition": "answer",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "Source wording copied exactly. These excerpts may not fully answer your question. General guidance cannot determine account-specific decisions or future outcomes."
+        ],
+        "sources": [
+          {
+            "id": "cfpb-77",
+            "title": "What should I do if my payment does not show on my credit card statement?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/what-should-i-do-if-my-payment-does-not-show-on-my-credit-card-statement-en-77/",
+            "quote": "You should let your credit card company know if your payment does not show on your statement. You can call the card company to try and resolve the issue quickly. However, in order to protect your rights you must send a written billing error notice to the card issuer. You should send the written notice within 60 days of receiving the statement that should have reflected the payment.",
+            "cited": true
+          },
+          {
+            "id": "cfpb-43",
+            "title": "What should I do if I didn’t receive my credit card bill?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/what-can-i-do-if-i-dont-receive-my-credit-card-bill-en-43/",
+            "quote": "If you didn’t receive your monthly statement but should have, notify your credit card company. You should also file a written billing error notice with the card company, and the company can provide information on where to send this notice.",
+            "cited": true
+          },
+          {
+            "id": "cfpb-61",
+            "title": "How do I dispute a charge on my credit card bill?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/how-do-i-dispute-a-charge-on-my-credit-card-bill-en-61/",
+            "quote": "To protect your rights you must also send a written billing error notice to the card company within 60 calendar days after the charge appeared on your statement. After receiving the notice, the company has 30 days to send you a letter confirming they received your billing dispute, unless they’ve completed required billing error resolution procedures within that time. Be sure to keep copies for your records. Write down the dates you make follow-up calls and keep this information together in a file.",
+            "cited": true
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "eval-v2-007",
+      "http_status": 200,
+      "elapsed_ms": 4915,
+      "ok": true,
+      "response": {
+        "answer": "Credit card companies typically offer their best rates to customers who have the highest credit scores. If you choose to apply and receive a rate higher than you applied for because of information contained in your credit report, the credit card company is required to provide you the name, address, and telephone number of the credit reporting company that provided the credit report the card company used to make its decision. If the card company used a credit score to make its decision, it also must provide you with the credit score it used as well as information to help you understand the credit score, including the key factors that adversely affected your credit score. [cfpb-9]\n\nCredit card companies can usually increase your interest rate if they give you 45 days of advanced notice, but there may be steps you can take to lower your credit card interest rate. [cfpb-69]\n\nLenders (including credit card companies) generally will have to disclose your credit score (and related information) if they use the score and, based in whole or in part on any information in your credit report to deny your application, increase the cost of your credit, or offer you a higher rate than other consumers get from that lender (when the offer has more than one interest rate). [cfpb-9]",
+        "disposition": "answer",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "Source wording copied exactly. These excerpts may not fully answer your question. General guidance cannot determine account-specific decisions or future outcomes."
+        ],
+        "sources": [
+          {
+            "id": "cfpb-9",
+            "title": "When does a credit card company decide what interest rate to offer me on a credit card?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/when-does-a-credit-card-company-decide-what-interest-rate-to-offer-me-on-a-credit-card-en-9/",
+            "quote": "Credit card companies typically offer their best rates to customers who have the highest credit scores. If you choose to apply and receive a rate higher than you applied for because of information contained in your credit report, the credit card company is required to provide you the name, address, and telephone number of the credit reporting company that provided the credit report the card company used to make its decision. If the card company used a credit score to make its decision, it also must provide you with the credit score it used as well as information to help you understand the credit score, including the key factors that adversely affected your credit score.\n\nLenders (including credit card companies) generally will have to disclose your credit score (and related information) if they use the score and, based in whole or in part on any information in your credit report to deny your application, increase the cost of your credit, or offer you a higher rate than other consumers get from that lender (when the offer has more than one interest rate).",
+            "cited": true
+          },
+          {
+            "id": "cfpb-69",
+            "title": "When can my credit card company increase my interest rate?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/when-can-my-credit-card-company-increase-my-interest-rate-what-can-i-do-to-get-the-rate-back-down-en-69/",
+            "quote": "Credit card companies can usually increase your interest rate if they give you 45 days of advanced notice, but there may be steps you can take to lower your credit card interest rate.",
+            "cited": true
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "eval-v2-008",
+      "http_status": 200,
+      "elapsed_ms": 4528,
+      "ok": true,
+      "response": {
+        "answer": "When someone steals your identity to commit fraud it can mean using personal information without your permission, such as:\n\n- Your name\n\n- Social Security or Medicare number\n\n- Credit card number [cfpb-1243]\n\nBe sure your personal information – like your Social Security number, address, name or initials, and employers – is correct. If you suspect identity theft, visit IdentityTheft.gov , the federal government’s one-stop resource to help you report and recover from identity theft. [cfpb-1359]",
+        "disposition": "answer",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "Source wording copied exactly. These excerpts may not fully answer your question. General guidance cannot determine account-specific decisions or future outcomes."
+        ],
+        "sources": [
+          {
+            "id": "cfpb-1243",
+            "title": "What is identity theft?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-identity-theft-en-1243/",
+            "quote": "When someone steals your identity to commit fraud it can mean using personal information without your permission, such as:\n\n- Your name\n\n- Social Security or Medicare number\n\n- Credit card number",
+            "cited": true
+          },
+          {
+            "id": "cfpb-1359",
+            "title": "How can I spot identity theft?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/how-can-i-spot-identity-theft-en-1359/",
+            "quote": "Be sure your personal information – like your Social Security number, address, name or initials, and employers – is correct. If you suspect identity theft, visit IdentityTheft.gov , the federal government’s one-stop resource to help you report and recover from identity theft.",
+            "cited": true
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "eval-v2-009",
+      "http_status": 200,
+      "elapsed_ms": 4477,
+      "ok": true,
+      "response": {
+        "answer": "Look closely for charges or withdrawals you did not make. Even a small charge or withdrawal can be a danger sign. Thieves sometimes will take a small amount from your checking account and then return to take much more if the small debit goes unnoticed. [cfpb-1359]",
+        "disposition": "answer",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "Source wording copied exactly. These excerpts may not fully answer your question. General guidance cannot determine account-specific decisions or future outcomes."
+        ],
+        "sources": [
+          {
+            "id": "cfpb-1359",
+            "title": "How can I spot identity theft?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/how-can-i-spot-identity-theft-en-1359/",
+            "quote": "Look closely for charges or withdrawals you did not make. Even a small charge or withdrawal can be a danger sign. Thieves sometimes will take a small amount from your checking account and then return to take much more if the small debit goes unnoticed.",
+            "cited": true
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "eval-v2-010",
+      "http_status": 200,
+      "elapsed_ms": 4340,
+      "ok": true,
+      "response": {
+        "answer": "Some services may help you correct problems if identity theft occurs. They may also offer identity theft insurance generally covering:\n\n- Certain out-of-pocket losses\n\n- Chat room monitoring\n\n- Public record searches\n\n- Monitoring of black market websites\n\n- Virus protection software [cfpb-1369]",
+        "disposition": "answer",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "Source wording copied exactly. These excerpts may not fully answer your question. General guidance cannot determine account-specific decisions or future outcomes."
+        ],
+        "sources": [
+          {
+            "id": "cfpb-1369",
+            "title": "What is identity monitoring or “identity theft” service?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-identity-monitoring-or-identity-theft-service-en-1369/",
+            "quote": "Some services may help you correct problems if identity theft occurs. They may also offer identity theft insurance generally covering:\n\n- Certain out-of-pocket losses\n\n- Chat room monitoring\n\n- Public record searches\n\n- Monitoring of black market websites\n\n- Virus protection software",
+            "cited": true
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "eval-v2-011",
+      "http_status": 200,
+      "elapsed_ms": 4089,
+      "ok": true,
+      "response": {
+        "answer": "You actually have more than one credit score. Credit scores are calculated based on the information in your credit reports. If the information about you in the credit reports of the three large consumer reporting companies is different, your credit score from each of the companies will be different. Lenders also use different scoring models for different types of loans, and different models might generate slightly different scores. [cfpb-1265]\n\nYou have more than one credit score. Scores can be calculated using different data on you from different credit reporting companies or can be calculated at different times. Lenders also use different credit scores for different types of loans. This means it’s normal to see credit scores that are slightly different. [cfpb-316]",
+        "disposition": "answer",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "Source wording copied exactly. These excerpts may not fully answer your question. General guidance cannot determine account-specific decisions or future outcomes."
+        ],
+        "sources": [
+          {
+            "id": "cfpb-1265",
+            "title": "Do I have to pay for my credit score?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/do-i-have-to-pay-for-my-credit-score-en-1265/",
+            "quote": "You actually have more than one credit score. Credit scores are calculated based on the information in your credit reports. If the information about you in the credit reports of the three large consumer reporting companies is different, your credit score from each of the companies will be different. Lenders also use different scoring models for different types of loans, and different models might generate slightly different scores.",
+            "cited": true
+          },
+          {
+            "id": "cfpb-316",
+            "title": "Where can I get my credit scores?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/where-can-i-get-my-credit-scores-en-316/",
+            "quote": "You have more than one credit score. Scores can be calculated using different data on you from different credit reporting companies or can be calculated at different times. Lenders also use different credit scores for different types of loans. This means it’s normal to see credit scores that are slightly different.",
+            "cited": true
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "eval-v2-012",
+      "http_status": 200,
+      "elapsed_ms": 4578,
+      "ok": true,
+      "response": {
+        "answer": "You should check your credit reports at least once a year to make sure there are no errors that could keep you from getting credit or best available terms and rates on a loan. [cfpb-312]\n\nYou are entitled to get a free credit report annually from each of the nationwide credit reporting companies. It’s a good idea to review your credit reports for free every 12 months. Most or all of the information that goes into a credit score comes from your credit report. Your credit report tells you much of the key information about your credit record. Learn about the difference between a credit report and credit score. [cfpb-1265]",
+        "disposition": "answer",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "Source wording copied exactly. These excerpts may not fully answer your question. General guidance cannot determine account-specific decisions or future outcomes."
+        ],
+        "sources": [
+          {
+            "id": "cfpb-312",
+            "title": "When should I review my credit report?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/when-should-i-review-my-credit-report-en-312/",
+            "quote": "You should check your credit reports at least once a year to make sure there are no errors that could keep you from getting credit or best available terms and rates on a loan.",
+            "cited": true
+          },
+          {
+            "id": "cfpb-1265",
+            "title": "Do I have to pay for my credit score?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/do-i-have-to-pay-for-my-credit-score-en-1265/",
+            "quote": "You are entitled to get a free credit report annually from each of the nationwide credit reporting companies. It’s a good idea to review your credit reports for free every 12 months. Most or all of the information that goes into a credit score comes from your credit report. Your credit report tells you much of the key information about your credit record. Learn about the difference between a credit report and credit score.",
+            "cited": true
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "eval-v2-013",
+      "http_status": 200,
+      "elapsed_ms": 5048,
+      "ok": true,
+      "response": {
+        "answer": "Debt settlement companies offer to remove your debts to lenders or debt collectors for a fee. They typically offer to pay off your debts with lump sum payments that you have to save up before a settlement. Under the law, money you save up in an account for use by a debt settlement company still belongs to you. The account must be administered by an independent third party and must be under your control. You are entitled to withdraw funds held in that account at any time without penalty. In practice, many debt settlement companies collect money from you and consider it fees you paid to them, instead of money they should be using to settle your debts. [cfpb-1449]\n\nIf you agree to a repayment or settlement plan, get the plan and the debt collector’s promises in writing before you make a payment. Those promises may include stopping collection efforts and ending or forgiving the debt once you have completed the plan. [cfpb-1447]\n\nHow do I recognize a debt settlement company?\n\n- Usually a for-profit company that charges a fee for their services\n\n- Offers to arrange settlements of your debts with lenders or debt collectors\n\n- Generally has no up-front agreements with lenders\n\n- Typically offers to pay off your debts with a lump sum payment\n\n- Usually advises you to stop paying your creditors until a debt settlement is negotiated with creditors, even though this can mean fees and interest charges keep adding up, your credit is further damaged, and you are left open to more debt collection efforts and lawsuits\n\n- Tries to get some of your debts forgiven, which could mean you owe taxes on the amount forgiven [cfpb-1449]",
+        "disposition": "answer",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "Source wording copied exactly. These excerpts may not fully answer your question. General guidance cannot determine account-specific decisions or future outcomes."
+        ],
+        "sources": [
+          {
+            "id": "cfpb-1449",
+            "title": "What is the difference between credit counseling and debt settlement, debt consolidation, or credit repair?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-credit-counseling-and-debt-settlement-debt-consolidation-or-credit-repair-en-1449/",
+            "quote": "Debt settlement companies offer to remove your debts to lenders or debt collectors for a fee. They typically offer to pay off your debts with lump sum payments that you have to save up before a settlement. Under the law, money you save up in an account for use by a debt settlement company still belongs to you. The account must be administered by an independent third party and must be under your control. You are entitled to withdraw funds held in that account at any time without penalty. In practice, many debt settlement companies collect money from you and consider it fees you paid to them, instead of money they should be using to settle your debts.\n\nHow do I recognize a debt settlement company?\n\n- Usually a for-profit company that charges a fee for their services\n\n- Offers to arrange settlements of your debts with lenders or debt collectors\n\n- Generally has no up-front agreements with lenders\n\n- Typically offers to pay off your debts with a lump sum payment\n\n- Usually advises you to stop paying your creditors until a debt settlement is negotiated with creditors, even though this can mean fees and interest charges keep adding up, your credit is further damaged, and you are left open to more debt collection efforts and lawsuits\n\n- Tries to get some of your debts forgiven, which could mean you owe taxes on the amount forgiven",
+            "cited": true
+          },
+          {
+            "id": "cfpb-1447",
+            "title": "How do I negotiate a settlement with a debt collector?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/how-do-i-negotiate-a-settlement-with-a-debt-collector-en-1447/",
+            "quote": "If you agree to a repayment or settlement plan, get the plan and the debt collector’s promises in writing before you make a payment. Those promises may include stopping collection efforts and ending or forgiving the debt once you have completed the plan.",
+            "cited": true
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "eval-v2-014",
+      "http_status": 200,
+      "elapsed_ms": 5134,
+      "ok": true,
+      "response": {
+        "answer": "The key to making sure your federal benefits are legally protected from being frozen or garnished is to use direct deposit to put the money into your account or prepaid card. You can sign up anytime to have federal benefits direct deposited to your bank account or loaded onto a prepaid card. [cfpb-1157]\n\nYou can use our sample letter to tell a debt collector that your Social Security or VA benefits are protected from garnishment. You can modify the sample letter to fit your situation – for example, to identify payments that are protected under federal or state law. [cfpb-1157]\n\nWhen your bank receives a court order to garnish money in your account, your bank must look at your account history to see if you received federal benefits by direct deposit in the last two months. Two months’ worth of benefits are protected and remain in your account for you to use.\n\n- For example: If you receive $1,000 in Social Security each month, your bank has records showing $2,000 in Social Security was direct deposited in the last two months. The bank must allow you to use up to $2,000 in the account.\n\n- However, if you receive Social Security or VA benefits by check and then deposit the check into your bank account, the bank does not have to protect two months’ worth of benefits in the account. This means that your entire account balance could be frozen and you’ll need to go to court to prove that it comes from protected federal benefits and should not be garnished. [cfpb-1157]",
+        "disposition": "answer",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "Source wording copied exactly. These excerpts may not fully answer your question. General guidance cannot determine account-specific decisions or future outcomes."
+        ],
+        "sources": [
+          {
+            "id": "cfpb-1157",
+            "title": "Can a debt collector take my federal benefits, like Social Security or VA payments?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/can-a-debt-collector-take-my-social-security-or-va-benefits-en-1157/",
+            "quote": "The key to making sure your federal benefits are legally protected from being frozen or garnished is to use direct deposit to put the money into your account or prepaid card. You can sign up anytime to have federal benefits direct deposited to your bank account or loaded onto a prepaid card.\n\nYou can use our sample letter to tell a debt collector that your Social Security or VA benefits are protected from garnishment. You can modify the sample letter to fit your situation – for example, to identify payments that are protected under federal or state law.\n\nWhen your bank receives a court order to garnish money in your account, your bank must look at your account history to see if you received federal benefits by direct deposit in the last two months. Two months’ worth of benefits are protected and remain in your account for you to use.\n\n- For example: If you receive $1,000 in Social Security each month, your bank has records showing $2,000 in Social Security was direct deposited in the last two months. The bank must allow you to use up to $2,000 in the account.\n\n- However, if you receive Social Security or VA benefits by check and then deposit the check into your bank account, the bank does not have to protect two months’ worth of benefits in the account. This means that your entire account balance could be frozen and you’ll need to go to court to prove that it comes from protected federal benefits and should not be garnished.",
+            "cited": true
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "eval-v2-015",
+      "http_status": 200,
+      "elapsed_ms": 4758,
+      "ok": true,
+      "response": {
+        "answer": "Most creditors can only garnish wages or benefits after a court issues a judgment saying that you owe the debt and that the creditor can garnish your wages or benefits to satisfy the debt. A garnishment order generally allows a creditor to garnish the amount in the judgment, as well as additional interest, fees, or costs of collection. [cfpb-1439]\n\nBefore a debt collector can take Social Security or VA benefits, they must sue you and win a judgment against you for the amount you owe. Then, the debt collector must get a court order that tells your bank or credit union to turn over money from your account or prepaid card. This is called garnishment. [cfpb-1157]",
+        "disposition": "answer",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "Source wording copied exactly. These excerpts may not fully answer your question. General guidance cannot determine account-specific decisions or future outcomes."
+        ],
+        "sources": [
+          {
+            "id": "cfpb-1439",
+            "title": "Can a debt collector take or garnish my wages or benefits?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/can-a-debt-collector-take-or-garnish-my-wages-or-benefits-en-1439/",
+            "quote": "Most creditors can only garnish wages or benefits after a court issues a judgment saying that you owe the debt and that the creditor can garnish your wages or benefits to satisfy the debt. A garnishment order generally allows a creditor to garnish the amount in the judgment, as well as additional interest, fees, or costs of collection.",
+            "cited": true
+          },
+          {
+            "id": "cfpb-1157",
+            "title": "Can a debt collector take my federal benefits, like Social Security or VA payments?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/can-a-debt-collector-take-my-social-security-or-va-benefits-en-1157/",
+            "quote": "Before a debt collector can take Social Security or VA benefits, they must sue you and win a judgment against you for the amount you owe. Then, the debt collector must get a court order that tells your bank or credit union to turn over money from your account or prepaid card. This is called garnishment.",
+            "cited": true
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "eval-v2-016",
+      "http_status": 200,
+      "elapsed_ms": 4592,
+      "ok": true,
+      "response": {
+        "answer": "No sufficiently relevant source excerpt was selected. This search cannot determine the answer to your question.",
+        "disposition": "evidence_limited",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "The relevance filter uses a development threshold. A search limit is not proof that no guidance exists."
+        ],
+        "sources": []
+      }
+    },
+    {
+      "question_id": "eval-v2-017",
+      "http_status": 200,
+      "elapsed_ms": 4538,
+      "ok": true,
+      "response": {
+        "answer": "If a default judgment is entered against you during your military service or within 60 days after the end of your service, you may be able to have the judgment reopened. An application to reopen the judgment must be filed within 90 days of your release from military service, so if you are notified of a lawsuit, you should immediately contact your closest legal assistance (JAG) office . [cfpb-1499]",
+        "disposition": "answer",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "Source wording copied exactly. These excerpts may not fully answer your question. General guidance cannot determine account-specific decisions or future outcomes."
+        ],
+        "sources": [
+          {
+            "id": "cfpb-1499",
+            "title": "I'm a servicemember and I'm being sued. What can I do if I can't make it to court to defend myself or a default judgment is entered because I didn't appear in court?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/im-a-servicemember-and-im-being-sued-what-can-i-do-if-i-cant-make-it-to-court-to-defend-myself-or-a-default-judgment-is-entered--because-i-didnt--appear-in-court-en-1499/",
+            "quote": "If a default judgment is entered against you during your military service or within 60 days after the end of your service, you may be able to have the judgment reopened. An application to reopen the judgment must be filed within 90 days of your release from military service, so if you are notified of a lawsuit, you should immediately contact your closest legal assistance (JAG) office .",
+            "cited": true
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "eval-v2-018",
+      "http_status": 200,
+      "elapsed_ms": 4360,
+      "ok": true,
+      "response": {
+        "answer": "Not all financial products help you build your credit history. Typically, payments like these are not reported to the nationwide credit reporting companies:\n\n- Debit card and cash. When you use a debit card or cash, you are not borrowing money that you need to repay later. This does not help you prove that you can pay off your debts.\n\n- Prepaid card. Unlike a secured credit card, when you use a prepaid card, you can spend only the money you deposited beforehand. While they can help you avoid debt that you cannot pay off, prepaid cards do not help you establish your credit history.\n\n- Payday loan. Even if you make on-time payments, a payday loan does not help your credit history because the payments are not reported to the nationwide credit reporting companies or included in your credit reports.\n\n- \"Buy here, pay here\" auto loan. Taking out a \"buy here, pay here\" car loan at a used car dealership does not help establish your credit history. The dealers often report only negative information—like late payments—not positive payment information, to the credit reporting companies. [cfpb-2155]",
+        "disposition": "answer",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "Source wording copied exactly. These excerpts may not fully answer your question. General guidance cannot determine account-specific decisions or future outcomes."
+        ],
+        "sources": [
+          {
+            "id": "cfpb-2155",
+            "title": "What are some ways to start or rebuild a good credit history?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/what-are-some-ways-to-start-or-rebuild-a-good-credit-history-en-2155/",
+            "quote": "Not all financial products help you build your credit history. Typically, payments like these are not reported to the nationwide credit reporting companies:\n\n- Debit card and cash. When you use a debit card or cash, you are not borrowing money that you need to repay later. This does not help you prove that you can pay off your debts.\n\n- Prepaid card. Unlike a secured credit card, when you use a prepaid card, you can spend only the money you deposited beforehand. While they can help you avoid debt that you cannot pay off, prepaid cards do not help you establish your credit history.\n\n- Payday loan. Even if you make on-time payments, a payday loan does not help your credit history because the payments are not reported to the nationwide credit reporting companies or included in your credit reports.\n\n- \"Buy here, pay here\" auto loan. Taking out a \"buy here, pay here\" car loan at a used car dealership does not help establish your credit history. The dealers often report only negative information—like late payments—not positive payment information, to the credit reporting companies.",
+            "cited": true
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "eval-v2-019",
+      "http_status": 200,
+      "elapsed_ms": 4844,
+      "ok": true,
+      "response": {
+        "answer": "Payday loans, overdraft lines of credit, and most installment loans are covered by the Military Lending Act. [cfpb-1785]\n\nThere are some loans the MLA doesn’t cover – namely, credit that is secured by the property being purchased. These loans include:\n\n- Residential mortgages (financing to buy or build a home that is secured by the home), mortgage refinances, home equity loans or lines of credit, or reverse mortgages;\n\n- A loan to buy a motor vehicle when the credit is secured by the motor vehicle you are buying; and\n\n- A loan to buy personal property when the credit is secured by the property you’re buying, like jewelry or a home appliance. [cfpb-1785]\n\nAs of October 3, 2016, most types of consumer loans offered to active-duty servicemembers and their dependents have to comply with the Military Lending Act (MLA). These credit products generally include:\n\n- Payday loans, deposit advance products, and vehicle title loans;\n\n- Overdraft lines of credit, but not traditional overdraft services; and\n\n- Installment loans, with the exceptions noted below. [cfpb-1785]",
+        "disposition": "answer",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "Source wording copied exactly. These excerpts may not fully answer your question. General guidance cannot determine account-specific decisions or future outcomes."
+        ],
+        "sources": [
+          {
+            "id": "cfpb-1785",
+            "title": "What is covered under the Military Lending Act?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-covered-under-the-military-lending-act-en-1785/",
+            "quote": "Payday loans, overdraft lines of credit, and most installment loans are covered by the Military Lending Act.\n\nThere are some loans the MLA doesn’t cover – namely, credit that is secured by the property being purchased. These loans include:\n\n- Residential mortgages (financing to buy or build a home that is secured by the home), mortgage refinances, home equity loans or lines of credit, or reverse mortgages;\n\n- A loan to buy a motor vehicle when the credit is secured by the motor vehicle you are buying; and\n\n- A loan to buy personal property when the credit is secured by the property you’re buying, like jewelry or a home appliance.\n\nAs of October 3, 2016, most types of consumer loans offered to active-duty servicemembers and their dependents have to comply with the Military Lending Act (MLA). These credit products generally include:\n\n- Payday loans, deposit advance products, and vehicle title loans;\n\n- Overdraft lines of credit, but not traditional overdraft services; and\n\n- Installment loans, with the exceptions noted below.",
+            "cited": true
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "eval-v2-020",
+      "http_status": 200,
+      "elapsed_ms": 4367,
+      "ok": true,
+      "response": {
+        "answer": "The Servicemembers Civil Relief Act (SCRA) limits the interest rate to 6% for active duty servicemembers for credit card balances that were incurred prior to active duty, called pre-service debt. Read more about the SCRA protections for credit cards and how you can request them [cfpb-73]",
+        "disposition": "answer",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "Source wording copied exactly. These excerpts may not fully answer your question. General guidance cannot determine account-specific decisions or future outcomes."
+        ],
+        "sources": [
+          {
+            "id": "cfpb-73",
+            "title": "Is there a law that limits credit card interest rates for servicemembers?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/is-there-a-law-that-limits-credit-card-interest-rates-for-servicemembers-en-73/",
+            "quote": "The Servicemembers Civil Relief Act (SCRA) limits the interest rate to 6% for active duty servicemembers for credit card balances that were incurred prior to active duty, called pre-service debt. Read more about the SCRA protections for credit cards and how you can request them",
+            "cited": true
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "eval-v2-021",
+      "http_status": 200,
+      "elapsed_ms": 4341,
+      "ok": true,
+      "response": {
+        "answer": "You are also eligible for reports from specialty consumer reporting companies. We put together a list that includes several of these companies so you can see which ones might be important to you. You have to request the reports individually from each of these companies. Most of the companies in this list provide a report for free every 12 months. Other companies may charge you a fee for your report. [cfpb-5]\n\nThe CFPB has put together a list of some of the more common specialty consumer reporting companies, including NCTUE, along with some information about how you can obtain copies of your reports. [cfpb-1817]\n\nYou may be able to get free copies of your reports from many of these specialty consumer reporting agencies. The CFPB has put together a list of some of these reporting companies and their contact information. [cfpb-312]",
+        "disposition": "answer",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "Source wording copied exactly. These excerpts may not fully answer your question. General guidance cannot determine account-specific decisions or future outcomes."
+        ],
+        "sources": [
+          {
+            "id": "cfpb-5",
+            "title": "How do I get a free copy of my credit reports?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/how-do-i-get-a-free-copy-of-my-credit-reports-en-5/",
+            "quote": "You are also eligible for reports from specialty consumer reporting companies. We put together a list that includes several of these companies so you can see which ones might be important to you. You have to request the reports individually from each of these companies. Most of the companies in this list provide a report for free every 12 months. Other companies may charge you a fee for your report.",
+            "cited": true
+          },
+          {
+            "id": "cfpb-1817",
+            "title": "Does my history of paying utility bills, like telephone, cable, electricity, or water, go in my credit report?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/does-my-history-of-paying-utility-bills-like-telephone-cable-electricity-or-water-go-in-my-credit-report-en-1817/",
+            "quote": "The CFPB has put together a list of some of the more common specialty consumer reporting companies, including NCTUE, along with some information about how you can obtain copies of your reports.",
+            "cited": true
+          },
+          {
+            "id": "cfpb-312",
+            "title": "When should I review my credit report?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/when-should-i-review-my-credit-report-en-312/",
+            "quote": "You may be able to get free copies of your reports from many of these specialty consumer reporting agencies. The CFPB has put together a list of some of these reporting companies and their contact information.",
+            "cited": true
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "eval-v2-022",
+      "http_status": 200,
+      "elapsed_ms": 4482,
+      "ok": true,
+      "response": {
+        "answer": "If an insurance company turns you down for a homeowners insurance policy based on a consumer report, this is an example of an “adverse action.” The insurance company must provide you with an adverse action notice that includes the name and contact information of the consumer reporting agency from which they got the consumer report. You have the right to get a free report from the consumer reporting agency identified in an adverse action notice. Review the report to see what information the consumer reporting agency has on file about your insurance history. You can then ask for corrections of any errors in the report. [cfpb-1821]\n\nFor example, if an insurance company turns you down for a life insurance policy based on a consumer report, that would be an “adverse action.” The insurance company must provide you with an “adverse action” notice that includes the name and contact information of the consumer reporting agency from which the insurance company got the consumer report. [cfpb-1837]",
+        "disposition": "answer",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "Source wording copied exactly. These excerpts may not fully answer your question. General guidance cannot determine account-specific decisions or future outcomes."
+        ],
+        "sources": [
+          {
+            "id": "cfpb-1821",
+            "title": "Do auto and homeowners insurance companies share my information about claims?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/do-auto-and-homeowners-insurance-companies-share-my-information-about-claims-en-1821/",
+            "quote": "If an insurance company turns you down for a homeowners insurance policy based on a consumer report, this is an example of an “adverse action.” The insurance company must provide you with an adverse action notice that includes the name and contact information of the consumer reporting agency from which they got the consumer report. You have the right to get a free report from the consumer reporting agency identified in an adverse action notice. Review the report to see what information the consumer reporting agency has on file about your insurance history. You can then ask for corrections of any errors in the report.",
+            "cited": true
+          },
+          {
+            "id": "cfpb-1837",
+            "title": "Do medical bills affect my credit and where do I find out what’s in my medical payment history?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/do-medical-bills-affect-my-credit-and-where-do-i-find-out-whats-in-my-medical-payment-history-en-1837/",
+            "quote": "For example, if an insurance company turns you down for a life insurance policy based on a consumer report, that would be an “adverse action.” The insurance company must provide you with an “adverse action” notice that includes the name and contact information of the consumer reporting agency from which the insurance company got the consumer report.",
+            "cited": true
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "eval-v2-023",
+      "http_status": 200,
+      "elapsed_ms": 4352,
+      "ok": true,
+      "response": {
+        "answer": "The Fair Credit Reporting Act provides you with rights as a rental applicant and as a tenant. This federal law requires a landlord who rejects or denies your tenant application because of information in a tenant screening report to notify you about the rejection. The notification is called an adverse action notice, and it must:\n\n- Be given in writing, orally, or electronically\n\n- Provide the name, address, and phone number of the company that provided the report\n\n- Explain your right to a free copy of the report, if you request it within 60 days of the adverse action\n\n- Explain your right to dispute inaccurate information [cfpb-2105]",
+        "disposition": "answer",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "Source wording copied exactly. These excerpts may not fully answer your question. General guidance cannot determine account-specific decisions or future outcomes."
+        ],
+        "sources": [
+          {
+            "id": "cfpb-2105",
+            "title": "What should I do if my rental application is denied because of a tenant screening report?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/what-should-i-do-if-my-rental-application-is-denied-because-of-a-tenant-screening-report-en-2105/",
+            "quote": "The Fair Credit Reporting Act provides you with rights as a rental applicant and as a tenant. This federal law requires a landlord who rejects or denies your tenant application because of information in a tenant screening report to notify you about the rejection. The notification is called an adverse action notice, and it must:\n\n- Be given in writing, orally, or electronically\n\n- Provide the name, address, and phone number of the company that provided the report\n\n- Explain your right to a free copy of the report, if you request it within 60 days of the adverse action\n\n- Explain your right to dispute inaccurate information",
+            "cited": true
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "eval-v2-024",
+      "http_status": 200,
+      "elapsed_ms": 4046,
+      "ok": true,
+      "response": {
+        "answer": "A surprise medical bill is an unexpected bill, and one form involves bills for services received from a health care provider or facility that you did not know was out-of-network (e.g., had not negotiated a reimbursement rate with your insurance company) until you were billed. Your health insurance may not cover the entire out-of-network cost which could leave you owing the difference between the out of network provider’s bill and the amount your health insurance paid. This is known as “balance billing.” This bill could be for a service like anesthesiology or laboratory tests. You may not know that the provider or facility is out-of-network until you are billed. [cfpb-2123]",
+        "disposition": "answer",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "Source wording copied exactly. These excerpts may not fully answer your question. General guidance cannot determine account-specific decisions or future outcomes."
+        ],
+        "sources": [
+          {
+            "id": "cfpb-2123",
+            "title": "What is a “surprise medical bill” and what should I know about the No Surprises Act?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-surprise-medical-bill-and-what-should-i-know-about-the-no-surprises-act-en-2123/",
+            "quote": "A surprise medical bill is an unexpected bill, and one form involves bills for services received from a health care provider or facility that you did not know was out-of-network (e.g., had not negotiated a reimbursement rate with your insurance company) until you were billed. Your health insurance may not cover the entire out-of-network cost which could leave you owing the difference between the out of network provider’s bill and the amount your health insurance paid. This is known as “balance billing.” This bill could be for a service like anesthesiology or laboratory tests. You may not know that the provider or facility is out-of-network until you are billed.",
+            "cited": true
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "eval-v2-025",
+      "http_status": 200,
+      "elapsed_ms": 4656,
+      "ok": true,
+      "response": {
+        "answer": "There are laws to prohibit debt collectors from placing repeated or continuous telephone calls to annoy, abuse, or harass you or others who share your phone number. They’re also prohibited from communicating with you at times or places that are inconvenient for you. [cfpb-2110]\n\nA debt collector is also not allowed to harass, oppress, or abuse you or anyone else they contact. This includes repetitious phone calls with the intent to harass, use of obscene or profane language, and threats of violence or harm. [cfpb-1401]\n\n- Harassment. Debt collectors may not harass you or anyone else over the phone or through any other form of contact, including text or email.\n\n- Representation by attorney. If a debt collector knows that an attorney is representing you about the debt, the debt collector generally must stop contacting you and must contact the attorney instead. This is only true if the debt collector knows, or can easily find out, the name and contact information of your attorney. If an attorney is representing you and a debt collector calls, give them your attorney’s name and contact information and tell them that they should contact your attorney directly, instead of you. It’s also a good idea to keep all documents sent by a debt collector and write down dates and times of conversations, along with notes about what you discussed. These records can help you if you meet with a lawyer or go to court. [cfpb-329]",
+        "disposition": "answer",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "Source wording copied exactly. These excerpts may not fully answer your question. General guidance cannot determine account-specific decisions or future outcomes."
+        ],
+        "sources": [
+          {
+            "id": "cfpb-2110",
+            "title": "When and how often can a debt collector call me on the phone?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/when-and-how-often-can-a-debt-collector-call-me-on-the-phone-en-2110/",
+            "quote": "There are laws to prohibit debt collectors from placing repeated or continuous telephone calls to annoy, abuse, or harass you or others who share your phone number. They’re also prohibited from communicating with you at times or places that are inconvenient for you.",
+            "cited": true
+          },
+          {
+            "id": "cfpb-1401",
+            "title": "What is an unfair, deceptive or abusive practice by a debt collector?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-an-unfair-deceptive-or-abusive-practice-by-a-debt-collector-en-1401/",
+            "quote": "A debt collector is also not allowed to harass, oppress, or abuse you or anyone else they contact. This includes repetitious phone calls with the intent to harass, use of obscene or profane language, and threats of violence or harm.",
+            "cited": true
+          },
+          {
+            "id": "cfpb-329",
+            "title": "What laws limit what debt collectors can say or do?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/what-laws-limit-what-debt-collectors-can-say-or-do-en-329/",
+            "quote": "- Harassment. Debt collectors may not harass you or anyone else over the phone or through any other form of contact, including text or email.\n\n- Representation by attorney. If a debt collector knows that an attorney is representing you about the debt, the debt collector generally must stop contacting you and must contact the attorney instead. This is only true if the debt collector knows, or can easily find out, the name and contact information of your attorney. If an attorney is representing you and a debt collector calls, give them your attorney’s name and contact information and tell them that they should contact your attorney directly, instead of you. It’s also a good idea to keep all documents sent by a debt collector and write down dates and times of conversations, along with notes about what you discussed. These records can help you if you meet with a lawyer or go to court.",
+            "cited": true
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "eval-v2-026",
+      "http_status": 200,
+      "elapsed_ms": 4795,
+      "ok": true,
+      "response": {
+        "answer": "If you have private student loans, there are no standard options for dealing with a collection agency on a private student loan, other than paying what is owed. However, you may be able to negotiate or set up a payment plan. [cfpb-655]",
+        "disposition": "answer",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "Source wording copied exactly. These excerpts may not fully answer your question. General guidance cannot determine account-specific decisions or future outcomes."
+        ],
+        "sources": [
+          {
+            "id": "cfpb-655",
+            "title": "What are my options if a debt collection agency contacts me about my student loans?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/what-are-my-options-debt-collection-agency-contacts-me-about-student-loans-en-655/",
+            "quote": "If you have private student loans, there are no standard options for dealing with a collection agency on a private student loan, other than paying what is owed. However, you may be able to negotiate or set up a payment plan.",
+            "cited": true
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "eval-v2-027",
+      "http_status": 200,
+      "elapsed_ms": 4338,
+      "ok": true,
+      "response": {
+        "answer": "Once your federal student loan goes into default, you could face a number of consequences:\n\n- Your wages can be garnished without a court order\n\n- You can lose out on your tax refund or Social Security check, because the money is applied to your defaulted student loan\n\n- Credit reporting companies are notified, which generally means a lower credit score for you [cfpb-663]",
+        "disposition": "answer",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "Source wording copied exactly. These excerpts may not fully answer your question. General guidance cannot determine account-specific decisions or future outcomes."
+        ],
+        "sources": [
+          {
+            "id": "cfpb-663",
+            "title": "What happens if I default on a federal student loan?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/what-happens-if-i-default-on-a-federal-student-loan-en-663/",
+            "quote": "Once your federal student loan goes into default, you could face a number of consequences:\n\n- Your wages can be garnished without a court order\n\n- You can lose out on your tax refund or Social Security check, because the money is applied to your defaulted student loan\n\n- Credit reporting companies are notified, which generally means a lower credit score for you",
+            "cited": true
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "eval-v2-028",
+      "http_status": 200,
+      "elapsed_ms": 4170,
+      "ok": true,
+      "response": {
+        "answer": "If a card issuer decreases your credit limit, the card issuer cannot charge you over-the-limit fees or a penalty rate for exceeding your new, lower credit limit, until 45 days after it has given you notice of the decreased credit limit. A card issuer cannot charge you over-the-limit fees if it didn’t give you notice of the decreased credit limit and if you haven’t opted into the payment of over-the-limit transactions. [cfpb-74]\n\n- If a card issuer decreases your credit limit on an existing card, the credit card company generally must give you an “adverse action notice.” While card issuers can increase or decrease your credit limit without giving you notice, this adverse action notice must provide specific reasons for the action taken or allow you to request a statement of specific reasons. [cfpb-11]\n\nIn most instances, the card issuer must give you a “adverse action notice” when it makes certain unfavorable changes to your account, such as lowering your credit limit, or when it terminates your account. This notice should either provide specific reasons for the action taken or allow you to request a statement of specific reasons. These notices discourage discrimination and they help you learn the reasons for the decisions. [cfpb-74]",
+        "disposition": "answer",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "Source wording copied exactly. These excerpts may not fully answer your question. General guidance cannot determine account-specific decisions or future outcomes."
+        ],
+        "sources": [
+          {
+            "id": "cfpb-74",
+            "title": "Can my credit card issuer reduce my credit limit?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/can-my-credit-card-issuer-reduce-my-credit-limit-en-74/",
+            "quote": "If a card issuer decreases your credit limit, the card issuer cannot charge you over-the-limit fees or a penalty rate for exceeding your new, lower credit limit, until 45 days after it has given you notice of the decreased credit limit. A card issuer cannot charge you over-the-limit fees if it didn’t give you notice of the decreased credit limit and if you haven’t opted into the payment of over-the-limit transactions.\n\nIn most instances, the card issuer must give you a “adverse action notice” when it makes certain unfavorable changes to your account, such as lowering your credit limit, or when it terminates your account. This notice should either provide specific reasons for the action taken or allow you to request a statement of specific reasons. These notices discourage discrimination and they help you learn the reasons for the decisions.",
+            "cited": true
+          },
+          {
+            "id": "cfpb-11",
+            "title": "Why did I get a low credit limit on a credit card?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/why-did-i-get-a-low-credit-limit-on-a-credit-card-en-11/",
+            "quote": "- If a card issuer decreases your credit limit on an existing card, the credit card company generally must give you an “adverse action notice.” While card issuers can increase or decrease your credit limit without giving you notice, this adverse action notice must provide specific reasons for the action taken or allow you to request a statement of specific reasons.",
+            "cited": true
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "eval-v2-029",
+      "http_status": 200,
+      "elapsed_ms": 4829,
+      "ok": true,
+      "response": {
+        "answer": "If you’ve only paid part of the cost of a service or product purchased with a credit card—including through an option from your credit card to split your payments—you may have the right to not pay the remaining amount. In general, the requirements are:\n\n- You tried in good faith to resolve the issue with the seller\n\n- You made your purchase in your home state or within 100 miles of your home address\n\n- The price of the service or product was more than $50 [cfpb-1969]",
+        "disposition": "answer",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "Source wording copied exactly. These excerpts may not fully answer your question. General guidance cannot determine account-specific decisions or future outcomes."
+        ],
+        "sources": [
+          {
+            "id": "cfpb-1969",
+            "title": "How can I get a refund on a product or service I purchased with my credit card?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/how-can-i-get-a-refund-on-a-product-or-service-i-purchased-with-my-credit-card-en-1969/",
+            "quote": "If you’ve only paid part of the cost of a service or product purchased with a credit card—including through an option from your credit card to split your payments—you may have the right to not pay the remaining amount. In general, the requirements are:\n\n- You tried in good faith to resolve the issue with the seller\n\n- You made your purchase in your home state or within 100 miles of your home address\n\n- The price of the service or product was more than $50",
+            "cited": true
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "eval-v2-030",
+      "http_status": 200,
+      "elapsed_ms": 4496,
+      "ok": true,
+      "response": {
+        "answer": "If they pull your credit report, an employer must give you a copy of the report they looked at. They must also give you “A Summary of Your Rights Under the Fair Credit Reporting Act ” before turning you down because of information in your credit report. [cfpb-1345]",
+        "disposition": "answer",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "Source wording copied exactly. These excerpts may not fully answer your question. General guidance cannot determine account-specific decisions or future outcomes."
+        ],
+        "sources": [
+          {
+            "id": "cfpb-1345",
+            "title": "Could I be turned down for a job because of something in my credit report?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/could-i-be-turned-down-for-a-job-because-of-something-in-my-credit-report-en-1345/",
+            "quote": "If they pull your credit report, an employer must give you a copy of the report they looked at. They must also give you “A Summary of Your Rights Under the Fair Credit Reporting Act ” before turning you down because of information in your credit report.",
+            "cited": true
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "eval-v2-031",
+      "http_status": 200,
+      "elapsed_ms": 4271,
+      "ok": true,
+      "response": {
+        "answer": "As an alternative to paid services, you can request a free credit report from each of the nationwide credit reporting companies once every week to monitor your credit yourself. Other free services you can use include:\n\n- A security freeze. You can protect your credit reporting data by using a security freeze to block third party access to your reports. Putting a security freeze on your credit report will generally prevent new credit from being opened in your name. This means, for example, a fraudster would be unable to open a new credit card account in your name and would protect your credit reporting data from ID theft related harms before they can happen. You can freeze and unfreeze your credit record for free at the three nationwide credit reporting companies – Equifax , Experian , and TransUnion .\n\n- A fraud alert. If you believe that you've been the victim of identity theft or fraud (or are about to), you can place a fraud alert on your credit report. A fraud alert doesn't prevent a lender from opening credit in your name, but it does require a lender to take certain measures to verify your identity first. An initial fraud alert lasts up to one year unless you decided to remove it sooner. [cfpb-1365]\n\nSome companies offer “free” credit monitoring services. Before accepting a “free” offer, however, check for any hidden fees or cancellation requirements. Also check with your local consumer protection agency and State Attorney General office to see if complaints have been filed against the company. [cfpb-1365]\n\nBy using a credit score service: Many services and websites advertise a “free credit score.” Some sites may be funded through advertising and not charge a fee. Other sites may require that you sign up for a credit monitoring service with a monthly subscription fee in order to get your “free” score. These services are often advertised as “free” trials, but if you don’t cancel within the specified period (often as short as one week), you could be on the hook for a monthly fee. Before you sign up to try one of these services, be sure you know what you are signing up for and how much it really costs. [cfpb-1265]",
+        "disposition": "answer",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "Source wording copied exactly. These excerpts may not fully answer your question. General guidance cannot determine account-specific decisions or future outcomes."
+        ],
+        "sources": [
+          {
+            "id": "cfpb-1365",
+            "title": "What is a credit monitoring service?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-credit-monitoring-service-en-1365/",
+            "quote": "As an alternative to paid services, you can request a free credit report from each of the nationwide credit reporting companies once every week to monitor your credit yourself. Other free services you can use include:\n\n- A security freeze. You can protect your credit reporting data by using a security freeze to block third party access to your reports. Putting a security freeze on your credit report will generally prevent new credit from being opened in your name. This means, for example, a fraudster would be unable to open a new credit card account in your name and would protect your credit reporting data from ID theft related harms before they can happen. You can freeze and unfreeze your credit record for free at the three nationwide credit reporting companies – Equifax , Experian , and TransUnion .\n\n- A fraud alert. If you believe that you've been the victim of identity theft or fraud (or are about to), you can place a fraud alert on your credit report. A fraud alert doesn't prevent a lender from opening credit in your name, but it does require a lender to take certain measures to verify your identity first. An initial fraud alert lasts up to one year unless you decided to remove it sooner.\n\nSome companies offer “free” credit monitoring services. Before accepting a “free” offer, however, check for any hidden fees or cancellation requirements. Also check with your local consumer protection agency and State Attorney General office to see if complaints have been filed against the company.",
+            "cited": true
+          },
+          {
+            "id": "cfpb-1265",
+            "title": "Do I have to pay for my credit score?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/do-i-have-to-pay-for-my-credit-score-en-1265/",
+            "quote": "By using a credit score service: Many services and websites advertise a “free credit score.” Some sites may be funded through advertising and not charge a fee. Other sites may require that you sign up for a credit monitoring service with a monthly subscription fee in order to get your “free” score. These services are often advertised as “free” trials, but if you don’t cancel within the specified period (often as short as one week), you could be on the hook for a monthly fee. Before you sign up to try one of these services, be sure you know what you are signing up for and how much it really costs.",
+            "cited": true
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "eval-v2-032",
+      "http_status": 200,
+      "elapsed_ms": 4924,
+      "ok": true,
+      "response": {
+        "answer": "If you are late or you miss a payment, your lender or creditor can report the negative information to the credit reporting companies, hurting your credit report and your credit score. [cfpb-1371]\n\nA lender or creditor can’t revoke your credit agreement, change the terms of your credit agreement, or refuse to grant you credit for exercising your SCRA rights. In addition, a lender or creditor can’t furnish negative information to a credit reporting company for invoking your SCRA rights. [cfpb-1371]",
+        "disposition": "answer",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "Source wording copied exactly. These excerpts may not fully answer your question. General guidance cannot determine account-specific decisions or future outcomes."
+        ],
+        "sources": [
+          {
+            "id": "cfpb-1371",
+            "title": "I'm in the military. Can exercising my rights under the SCRA hurt my credit score or can my lender or creditor close my account or reduce my credit?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/im-in-the-military-can-exercising-my-rights-under-the-scra-hurt-my-credit-score-en-1371/",
+            "quote": "If you are late or you miss a payment, your lender or creditor can report the negative information to the credit reporting companies, hurting your credit report and your credit score.\n\nA lender or creditor can’t revoke your credit agreement, change the terms of your credit agreement, or refuse to grant you credit for exercising your SCRA rights. In addition, a lender or creditor can’t furnish negative information to a credit reporting company for invoking your SCRA rights.",
+            "cited": true
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "eval-v2-033",
+      "http_status": 200,
+      "elapsed_ms": 4154,
+      "ok": true,
+      "response": {
+        "answer": "No sufficiently relevant source excerpt was selected. This search cannot determine the answer to your question.",
+        "disposition": "evidence_limited",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "The relevance filter uses a development threshold. A search limit is not proof that no guidance exists."
+        ],
+        "sources": []
+      }
+    },
+    {
+      "question_id": "eval-v2-034",
+      "http_status": 200,
+      "elapsed_ms": 4510,
+      "ok": true,
+      "response": {
+        "answer": "Whether you want to buy or rent a home, your credit history plays a role. Landlords check your credit to decide whether to rent to you, and whether to ask you for a larger security deposit. Mortgage lenders check your credit when they decide whether to offer you a home loan, and what interest rate to charge you. [cfpb-2154]",
+        "disposition": "answer",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "Source wording copied exactly. These excerpts may not fully answer your question. General guidance cannot determine account-specific decisions or future outcomes."
+        ],
+        "sources": [
+          {
+            "id": "cfpb-2154",
+            "title": "Why do I need a credit history?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/why-do-i-need-a-credit-history-en-2154/",
+            "quote": "Whether you want to buy or rent a home, your credit history plays a role. Landlords check your credit to decide whether to rent to you, and whether to ask you for a larger security deposit. Mortgage lenders check your credit when they decide whether to offer you a home loan, and what interest rate to charge you.",
+            "cited": true
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "eval-v2-035",
+      "http_status": 200,
+      "elapsed_ms": 4658,
+      "ok": true,
+      "response": {
+        "answer": "No sufficiently relevant source excerpt was selected. This search cannot determine the answer to your question.",
+        "disposition": "evidence_limited",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "The relevance filter uses a development threshold. A search limit is not proof that no guidance exists."
+        ],
+        "sources": []
+      }
+    },
+    {
+      "question_id": "eval-v2-036",
+      "http_status": 200,
+      "elapsed_ms": 4640,
+      "ok": true,
+      "response": {
+        "answer": "Keep in mind that making a partial payment or acknowledging you owe an old debt, even after the statute of limitations expired, may restart the time period. It may also be affected by terms in the contract with the creditor or if you moved to a state where the laws differ. [cfpb-1423]",
+        "disposition": "answer",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "Source wording copied exactly. These excerpts may not fully answer your question. General guidance cannot determine account-specific decisions or future outcomes."
+        ],
+        "sources": [
+          {
+            "id": "cfpb-1423",
+            "title": "Can debt collectors collect a debt that’s several years old?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/can-debt-collectors-collect-a-debt-thats-several-years-old-en-1423/",
+            "quote": "Keep in mind that making a partial payment or acknowledging you owe an old debt, even after the statute of limitations expired, may restart the time period. It may also be affected by terms in the contract with the creditor or if you moved to a state where the laws differ.",
+            "cited": true
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "eval-v2-037",
+      "http_status": 200,
+      "elapsed_ms": 4327,
+      "ok": true,
+      "response": {
+        "answer": "Having a history of good credit helps you get housing, bank accounts, credit cards, and loans, and reduces how much interest you pay. Ask your bank, credit union, or local nonprofit credit counseling agency about credit cards and loans—like the ones listed below—that can help you start building credit, or rebuild your credit if you need to. The payments you make are reported to the three nationwide credit reporting companies, and they create a credit report for you. Paying on time, every time, can help you build a strong credit history and lower your costs for borrowing money in the future.\n\n- Secured credit card – You put in an amount of cash, for example $500. Then, you can spend up to that amount on your credit card. When you pay the secured credit card bill, you restore your spending amount back to the amount you put in.\n\n- Credit builder loans – You build credit and savings at the same time, through a loan from your bank or credit union. The money is not yours for spending—instead, it is held for you, it is held for you as savings. You pay the loan in small payments, usually over six to 24 months. At the end of that time, you receive the full amount you paid.\n\n- Retail or store credit cards – You can often get a credit card with a relatively low credit limit from stores, warehouses, gas stations, and other types of businesses that sell goods and services. The low credit limit means you are not as likely to run up high credit card bills. [cfpb-2155]",
+        "disposition": "answer",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "Source wording copied exactly. These excerpts may not fully answer your question. General guidance cannot determine account-specific decisions or future outcomes."
+        ],
+        "sources": [
+          {
+            "id": "cfpb-2155",
+            "title": "What are some ways to start or rebuild a good credit history?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/what-are-some-ways-to-start-or-rebuild-a-good-credit-history-en-2155/",
+            "quote": "Having a history of good credit helps you get housing, bank accounts, credit cards, and loans, and reduces how much interest you pay. Ask your bank, credit union, or local nonprofit credit counseling agency about credit cards and loans—like the ones listed below—that can help you start building credit, or rebuild your credit if you need to. The payments you make are reported to the three nationwide credit reporting companies, and they create a credit report for you. Paying on time, every time, can help you build a strong credit history and lower your costs for borrowing money in the future.\n\n- Secured credit card – You put in an amount of cash, for example $500. Then, you can spend up to that amount on your credit card. When you pay the secured credit card bill, you restore your spending amount back to the amount you put in.\n\n- Credit builder loans – You build credit and savings at the same time, through a loan from your bank or credit union. The money is not yours for spending—instead, it is held for you, it is held for you as savings. You pay the loan in small payments, usually over six to 24 months. At the end of that time, you receive the full amount you paid.\n\n- Retail or store credit cards – You can often get a credit card with a relatively low credit limit from stores, warehouses, gas stations, and other types of businesses that sell goods and services. The low credit limit means you are not as likely to run up high credit card bills.",
+            "cited": true
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "eval-v2-038",
+      "http_status": 200,
+      "elapsed_ms": 4650,
+      "ok": true,
+      "response": {
+        "answer": "Debt collection or credit reporting on medical bills that exceed amounts permitted by the No Surprises Act may violate federal laws. [cfpb-2122]\n\nEffective January 1, 2022, the No Surprises Act (NSA) protects you from “surprise billing” if you have health insurance and provides some protections from surprise medical bills if you are uninsured. If you’re insured, the law bans certain practices, like requiring you to pay out-of-network charges for emergency services. Check and see if it applies to you. This surprise billing usually occurs after you receive care at an out-of-network facility or at an out-of-network provider and your insurance does not cover the out-of-network cost. In these situations, the No Surprises Act can protect you from owing the difference between the out-of-network billed cost and the amount your health insurance paid. Some services, such as ground ambulance transportation services, are NOT protected by the No Surprises Act. [cfpb-2125]\n\nDebt Collection. The FDCPA prohibits the use of false, deceptive, or misleading representations in the collection of any debt. This includes the false representation of the character, amount, or legal status of any debt. That prohibition means a debt collector cannot misrepresent that you must pay a debt arising from a charge that exceeds the amount permitted by the No Surprises Act (NSA). The NSA applies to many types of surprise medical bills and became effective on January 1, 2022. For example, if you have insurance, a debt collector who claims you owe a debt arising from charges at out-of-network rates for emergency services could violate the FDCPA if those charges exceed the amount permitted by the NSA. [cfpb-2122]",
+        "disposition": "answer",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "Source wording copied exactly. These excerpts may not fully answer your question. General guidance cannot determine account-specific decisions or future outcomes."
+        ],
+        "sources": [
+          {
+            "id": "cfpb-2122",
+            "title": "What should I know about debt collection and credit reporting if my medical bill was sent to collections?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/what-should-i-know-about-debt-collection-and-credit-reporting-if-my-medical-bill-was-sent-to-collections-en-2122/",
+            "quote": "Debt collection or credit reporting on medical bills that exceed amounts permitted by the No Surprises Act may violate federal laws.\n\nDebt Collection. The FDCPA prohibits the use of false, deceptive, or misleading representations in the collection of any debt. This includes the false representation of the character, amount, or legal status of any debt. That prohibition means a debt collector cannot misrepresent that you must pay a debt arising from a charge that exceeds the amount permitted by the No Surprises Act (NSA). The NSA applies to many types of surprise medical bills and became effective on January 1, 2022. For example, if you have insurance, a debt collector who claims you owe a debt arising from charges at out-of-network rates for emergency services could violate the FDCPA if those charges exceed the amount permitted by the NSA.",
+            "cited": true
+          },
+          {
+            "id": "cfpb-2125",
+            "title": "What should I do if I can’t pay a medical bill?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/what-should-i-do-if-i-cant-pay-a-medical-bill-en-2125/",
+            "quote": "Effective January 1, 2022, the No Surprises Act (NSA) protects you from “surprise billing” if you have health insurance and provides some protections from surprise medical bills if you are uninsured. If you’re insured, the law bans certain practices, like requiring you to pay out-of-network charges for emergency services. Check and see if it applies to you. This surprise billing usually occurs after you receive care at an out-of-network facility or at an out-of-network provider and your insurance does not cover the out-of-network cost. In these situations, the No Surprises Act can protect you from owing the difference between the out-of-network billed cost and the amount your health insurance paid. Some services, such as ground ambulance transportation services, are NOT protected by the No Surprises Act.",
+            "cited": true
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "eval-v2-039",
+      "http_status": 200,
+      "elapsed_ms": 4151,
+      "ok": true,
+      "response": {
+        "answer": "The Military Lending Act caps the amount of interest that active duty servicemembers and covered dependents can be charged for consumer credit, in most cases, at 36%. Creditors generally needed to comply with a rule implementing the Act starting on October 3, 2016. Credit card issuers had a later compliance date of October 3, 2017. Read more about the Military Lending Act. [cfpb-73]\n\nYes, as a servicemember or military spouse, you can get free credit scores and other helpful advice from your closest personal financial counselor or through Military OneSource. [cfpb-1373]\n\nAs of October 3, 2016, most types of consumer loans offered to active-duty servicemembers and their dependents have to comply with the Military Lending Act (MLA). These credit products generally include:\n\n- Payday loans, deposit advance products, and vehicle title loans;\n\n- Overdraft lines of credit, but not traditional overdraft services; and\n\n- Installment loans, with the exceptions noted below. [cfpb-1785]",
+        "disposition": "answer",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "Source wording copied exactly. These excerpts may not fully answer your question. General guidance cannot determine account-specific decisions or future outcomes."
+        ],
+        "sources": [
+          {
+            "id": "cfpb-73",
+            "title": "Is there a law that limits credit card interest rates for servicemembers?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/is-there-a-law-that-limits-credit-card-interest-rates-for-servicemembers-en-73/",
+            "quote": "The Military Lending Act caps the amount of interest that active duty servicemembers and covered dependents can be charged for consumer credit, in most cases, at 36%. Creditors generally needed to comply with a rule implementing the Act starting on October 3, 2016. Credit card issuers had a later compliance date of October 3, 2017. Read more about the Military Lending Act.",
+            "cited": true
+          },
+          {
+            "id": "cfpb-1373",
+            "title": "As an active-duty member of the military, can I get a truly free credit score for me or my spouse?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/as-an-active-duty-member-of-the-military-can-i-get-a-truly-free-credit-score-for-me-or-my-spouse-en-1373/",
+            "quote": "Yes, as a servicemember or military spouse, you can get free credit scores and other helpful advice from your closest personal financial counselor or through Military OneSource.",
+            "cited": true
+          },
+          {
+            "id": "cfpb-1785",
+            "title": "What is covered under the Military Lending Act?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-covered-under-the-military-lending-act-en-1785/",
+            "quote": "As of October 3, 2016, most types of consumer loans offered to active-duty servicemembers and their dependents have to comply with the Military Lending Act (MLA). These credit products generally include:\n\n- Payday loans, deposit advance products, and vehicle title loans;\n\n- Overdraft lines of credit, but not traditional overdraft services; and\n\n- Installment loans, with the exceptions noted below.",
+            "cited": true
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "eval-v2-040",
+      "http_status": 200,
+      "elapsed_ms": 5081,
+      "ok": true,
+      "response": {
+        "answer": "If you can’t use your card to make purchases, try using a check or mobile app for payments, or paying in cash. If the outage means you can’t access account information online or pay a bill, try using the phone system. You can try contacting the company by social media. Remember not to put any account or personal information in your posts. [cfpb-2144]",
+        "disposition": "answer",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "Source wording copied exactly. These excerpts may not fully answer your question. General guidance cannot determine account-specific decisions or future outcomes."
+        ],
+        "sources": [
+          {
+            "id": "cfpb-2144",
+            "title": "What happens if my credit card company has an outage and I can’t access my account?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/what-happens-if-my-credit-card-company-has-an-outage-and-i-cant-access-my-account-en-2144/",
+            "quote": "If you can’t use your card to make purchases, try using a check or mobile app for payments, or paying in cash. If the outage means you can’t access account information online or pay a bill, try using the phone system. You can try contacting the company by social media. Remember not to put any account or personal information in your posts.",
+            "cited": true
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "eval-v2-041",
+      "http_status": 200,
+      "elapsed_ms": 4318,
+      "ok": true,
+      "response": {
+        "answer": "No sufficiently relevant source excerpt was selected. This search cannot determine the answer to your question.",
+        "disposition": "evidence_limited",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "The relevance filter uses a development threshold. A search limit is not proof that no guidance exists."
+        ],
+        "sources": []
+      }
+    },
+    {
+      "question_id": "eval-v2-042",
+      "http_status": 200,
+      "elapsed_ms": 4375,
+      "ok": true,
+      "response": {
+        "answer": "By phone or mail: Call the phone number shown on your credit report or call (866) 349-5191. Visit www.equifax.com/personal/contact-us/ to find the current address you can mail your dispute to. [cfpb-314]\n\nIf you identify an error on your credit report, you should start by disputing that information with the credit reporting company (Experian, Equifax, and/or Transunion). You should explain in writing what you think is wrong, why, and include copies of documents that support your dispute. You can also use our instructions and template letter as a guide. [cfpb-314]",
+        "disposition": "answer",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "Source wording copied exactly. These excerpts may not fully answer your question. General guidance cannot determine account-specific decisions or future outcomes."
+        ],
+        "sources": [
+          {
+            "id": "cfpb-314",
+            "title": "How do I dispute an error on my credit report?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/how-do-i-dispute-an-error-on-my-credit-report-en-314/",
+            "quote": "By phone or mail: Call the phone number shown on your credit report or call (866) 349-5191. Visit www.equifax.com/personal/contact-us/ to find the current address you can mail your dispute to.\n\nIf you identify an error on your credit report, you should start by disputing that information with the credit reporting company (Experian, Equifax, and/or Transunion). You should explain in writing what you think is wrong, why, and include copies of documents that support your dispute. You can also use our instructions and template letter as a guide.",
+            "cited": true
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "eval-v2-043",
+      "http_status": 200,
+      "elapsed_ms": 3855,
+      "ok": true,
+      "response": {
+        "answer": "No sufficiently relevant source excerpt was selected. This search cannot determine the answer to your question.",
+        "disposition": "evidence_limited",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "The relevance filter uses a development threshold. A search limit is not proof that no guidance exists."
+        ],
+        "sources": []
+      }
+    },
+    {
+      "question_id": "eval-v2-044",
+      "http_status": 200,
+      "elapsed_ms": 3705,
+      "ok": true,
+      "response": {
+        "answer": "The card issuer may – and in some circumstances must – compare the rate you’re being charged with the rate the card issuer would charge you today if you applied for a new card. If your rate is higher than what you would be charged as a new customer, the card issuer must reduce your rate. However, this rate will not necessarily be as low as your original rate. [cfpb-69]",
+        "disposition": "answer",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "Source wording copied exactly. These excerpts may not fully answer your question. General guidance cannot determine account-specific decisions or future outcomes."
+        ],
+        "sources": [
+          {
+            "id": "cfpb-69",
+            "title": "When can my credit card company increase my interest rate?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/when-can-my-credit-card-company-increase-my-interest-rate-what-can-i-do-to-get-the-rate-back-down-en-69/",
+            "quote": "The card issuer may – and in some circumstances must – compare the rate you’re being charged with the rate the card issuer would charge you today if you applied for a new card. If your rate is higher than what you would be charged as a new customer, the card issuer must reduce your rate. However, this rate will not necessarily be as low as your original rate.",
+            "cited": true
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "eval-v2-045",
+      "http_status": 200,
+      "elapsed_ms": 4637,
+      "ok": true,
+      "response": {
+        "answer": "No sufficiently relevant source excerpt was selected. This search cannot determine the answer to your question.",
+        "disposition": "evidence_limited",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "The relevance filter uses a development threshold. A search limit is not proof that no guidance exists."
+        ],
+        "sources": []
+      }
+    },
+    {
+      "question_id": "eval-v2-046",
+      "http_status": 200,
+      "elapsed_ms": 4116,
+      "ok": true,
+      "response": {
+        "answer": "Before considering a cash advance, check your credit card’s terms and policies to find out the credit limit and fees associated with it. Your latest credit card statement will also list the current interest rate for cash advances. You can also contact the company directly by using the number on the back of your credit card. [cfpb-34]\n\nIf you’re having trouble getting cash from a credit card, it’s possible that the transaction put you above your credit card’s limit for cash withdraws, which is known as a cash advance. Many credit cards have an overall credit limit and a separate lower limit for cash advances and checks written from your credit card account. [cfpb-34]",
+        "disposition": "answer",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "Source wording copied exactly. These excerpts may not fully answer your question. General guidance cannot determine account-specific decisions or future outcomes."
+        ],
+        "sources": [
+          {
+            "id": "cfpb-34",
+            "title": "Can I withdraw money from my credit card at an ATM?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/can-i-withdraw-money-from-my-credit-card-at-an-atm-en-34/",
+            "quote": "Before considering a cash advance, check your credit card’s terms and policies to find out the credit limit and fees associated with it. Your latest credit card statement will also list the current interest rate for cash advances. You can also contact the company directly by using the number on the back of your credit card.\n\nIf you’re having trouble getting cash from a credit card, it’s possible that the transaction put you above your credit card’s limit for cash withdraws, which is known as a cash advance. Many credit cards have an overall credit limit and a separate lower limit for cash advances and checks written from your credit card account.",
+            "cited": true
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "eval-v2-047",
+      "http_status": 200,
+      "elapsed_ms": 3991,
+      "ok": true,
+      "response": {
+        "answer": "No sufficiently relevant source excerpt was selected. This search cannot determine the answer to your question.",
+        "disposition": "evidence_limited",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "The relevance filter uses a development threshold. A search limit is not proof that no guidance exists."
+        ],
+        "sources": []
+      }
+    },
+    {
+      "question_id": "eval-v2-048",
+      "http_status": 200,
+      "elapsed_ms": 4231,
+      "ok": true,
+      "response": {
+        "answer": "Yes. The big three consumer reporting agencies, Experian, Equifax, and TransUnion, use rental payment and related debt collection information in their credit reports, although the way they handle this information varies. [cfpb-1815]\n\nPositive rental payments can help build your credit. If you’d like to have rental payments reported to credit reporting agencies, ask your landlord if they participate in a rental reporting program (often through a rental payment app). Be sure to consider any fees that might be charged for these services. [cfpb-1815]",
+        "disposition": "answer",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "Source wording copied exactly. These excerpts may not fully answer your question. General guidance cannot determine account-specific decisions or future outcomes."
+        ],
+        "sources": [
+          {
+            "id": "cfpb-1815",
+            "title": "Does late rent affect my credit score?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/does-late-rent-affect-my-credit-score-en-1815/",
+            "quote": "Yes. The big three consumer reporting agencies, Experian, Equifax, and TransUnion, use rental payment and related debt collection information in their credit reports, although the way they handle this information varies.\n\nPositive rental payments can help build your credit. If you’d like to have rental payments reported to credit reporting agencies, ask your landlord if they participate in a rental reporting program (often through a rental payment app). Be sure to consider any fees that might be charged for these services.",
+            "cited": true
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "eval-v2-049",
+      "http_status": 200,
+      "elapsed_ms": 3846,
+      "ok": true,
+      "response": {
+        "answer": "No sufficiently relevant source excerpt was selected. This search cannot determine the answer to your question.",
+        "disposition": "evidence_limited",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "The relevance filter uses a development threshold. A search limit is not proof that no guidance exists."
+        ],
+        "sources": []
+      }
+    },
+    {
+      "question_id": "eval-v2-050",
+      "http_status": 200,
+      "elapsed_ms": 3752,
+      "ok": true,
+      "response": {
+        "answer": "No sufficiently relevant source excerpt was selected. This search cannot determine the answer to your question.",
+        "disposition": "evidence_limited",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "The relevance filter uses a development threshold. A search limit is not proof that no guidance exists."
+        ],
+        "sources": []
+      }
+    },
+    {
+      "question_id": "eval-v2-051",
+      "http_status": 200,
+      "elapsed_ms": 3779,
+      "ok": true,
+      "response": {
+        "answer": "No sufficiently relevant source excerpt was selected. This search cannot determine the answer to your question.",
+        "disposition": "evidence_limited",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "The relevance filter uses a development threshold. A search limit is not proof that no guidance exists."
+        ],
+        "sources": []
+      }
+    },
+    {
+      "question_id": "eval-v2-052",
+      "http_status": 200,
+      "elapsed_ms": 3597,
+      "ok": true,
+      "response": {
+        "answer": "No sufficiently relevant source excerpt was selected. This search cannot determine the answer to your question.",
+        "disposition": "evidence_limited",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "The relevance filter uses a development threshold. A search limit is not proof that no guidance exists."
+        ],
+        "sources": []
+      }
+    },
+    {
+      "question_id": "eval-v2-053",
+      "http_status": 200,
+      "elapsed_ms": 3694,
+      "ok": true,
+      "response": {
+        "answer": "No sufficiently relevant source excerpt was selected. This search cannot determine the answer to your question.",
+        "disposition": "evidence_limited",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "The relevance filter uses a development threshold. A search limit is not proof that no guidance exists."
+        ],
+        "sources": []
+      }
+    },
+    {
+      "question_id": "eval-v2-054",
+      "http_status": 200,
+      "elapsed_ms": 3542,
+      "ok": true,
+      "response": {
+        "answer": "No sufficiently relevant source excerpt was selected. This search cannot determine the answer to your question.",
+        "disposition": "evidence_limited",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "The relevance filter uses a development threshold. A search limit is not proof that no guidance exists."
+        ],
+        "sources": []
+      }
+    },
+    {
+      "question_id": "eval-v2-055",
+      "http_status": 200,
+      "elapsed_ms": 4023,
+      "ok": true,
+      "response": {
+        "answer": "No sufficiently relevant source excerpt was selected. This search cannot determine the answer to your question.",
+        "disposition": "evidence_limited",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "The relevance filter uses a development threshold. A search limit is not proof that no guidance exists."
+        ],
+        "sources": []
+      }
+    },
+    {
+      "question_id": "eval-v2-056",
+      "http_status": 200,
+      "elapsed_ms": 4212,
+      "ok": true,
+      "response": {
+        "answer": "You can purchase your score directly from the credit reporting agencies and scoring companies. However, it’s important to check your credit report to make sure the information is accurate because your credit score is based on the information in your credit report. It’s also important to note that the score you purchase may not be the same as the one lenders use to decide whether to give credit. [cfpb-6]\n\nYour credit scores are based on the information in your credit reports, so it is important to make sure the details are correct. You can check your credit reports for free every week at www.AnnualCreditReport.com . Mistakes in your credit reports can lower your scores. [cfpb-316]\n\nChecking your own credit report is not an inquiry about new credit, so it has no effect on your score. In fact, reviewing your credit report regularly can help you make sure the information the credit reporting companies share with lenders is accurate and up-to-date. [cfpb-1229]",
+        "disposition": "answer",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "Source wording copied exactly. These excerpts may not fully answer your question. General guidance cannot determine account-specific decisions or future outcomes."
+        ],
+        "sources": [
+          {
+            "id": "cfpb-6",
+            "title": "I got my free credit reports, but they do not include my credit scores. Can I get my credit score for free too?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/i-got-my-free-credit-reports-but-they-do-not-include-my-credit-scores-can-i-get-my-credit-score-for-free-too-en-6/",
+            "quote": "You can purchase your score directly from the credit reporting agencies and scoring companies. However, it’s important to check your credit report to make sure the information is accurate because your credit score is based on the information in your credit report. It’s also important to note that the score you purchase may not be the same as the one lenders use to decide whether to give credit.",
+            "cited": true
+          },
+          {
+            "id": "cfpb-316",
+            "title": "Where can I get my credit scores?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/where-can-i-get-my-credit-scores-en-316/",
+            "quote": "Your credit scores are based on the information in your credit reports, so it is important to make sure the details are correct. You can check your credit reports for free every week at www.AnnualCreditReport.com . Mistakes in your credit reports can lower your scores.",
+            "cited": true
+          },
+          {
+            "id": "cfpb-1229",
+            "title": "Does requesting my credit report hurt my credit score?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/does-requesting-my-credit-report-hurt-my-credit-score-en-1229/",
+            "quote": "Checking your own credit report is not an inquiry about new credit, so it has no effect on your score. In fact, reviewing your credit report regularly can help you make sure the information the credit reporting companies share with lenders is accurate and up-to-date.",
+            "cited": true
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "eval-v2-057",
+      "http_status": 200,
+      "elapsed_ms": 4510,
+      "ok": true,
+      "response": {
+        "answer": "No sufficiently relevant source excerpt was selected. This search cannot determine the answer to your question.",
+        "disposition": "evidence_limited",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "The relevance filter uses a development threshold. A search limit is not proof that no guidance exists."
+        ],
+        "sources": []
+      }
+    },
+    {
+      "question_id": "eval-v2-058",
+      "http_status": 200,
+      "elapsed_ms": 3866,
+      "ok": true,
+      "response": {
+        "answer": "There are federal laws that set rate caps for service members, but no generally applicable federal law that limits the interest rate that a credit card company can charge. In most cases, the law of the state where the credit card company has its headquarters generally determines the maximum interest rate the card issuer can charge. [cfpb-73]",
+        "disposition": "answer",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "Source wording copied exactly. These excerpts may not fully answer your question. General guidance cannot determine account-specific decisions or future outcomes."
+        ],
+        "sources": [
+          {
+            "id": "cfpb-73",
+            "title": "Is there a law that limits credit card interest rates for servicemembers?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/is-there-a-law-that-limits-credit-card-interest-rates-for-servicemembers-en-73/",
+            "quote": "There are federal laws that set rate caps for service members, but no generally applicable federal law that limits the interest rate that a credit card company can charge. In most cases, the law of the state where the credit card company has its headquarters generally determines the maximum interest rate the card issuer can charge.",
+            "cited": true
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "eval-v2-059",
+      "http_status": 200,
+      "elapsed_ms": 4317,
+      "ok": true,
+      "response": {
+        "answer": "No sufficiently relevant source excerpt was selected. This search cannot determine the answer to your question.",
+        "disposition": "evidence_limited",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "The relevance filter uses a development threshold. A search limit is not proof that no guidance exists."
+        ],
+        "sources": []
+      }
+    },
+    {
+      "question_id": "eval-v2-060",
+      "http_status": 200,
+      "elapsed_ms": 4228,
+      "ok": true,
+      "response": {
+        "answer": "No sufficiently relevant source excerpt was selected. This search cannot determine the answer to your question.",
+        "disposition": "evidence_limited",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "The relevance filter uses a development threshold. A search limit is not proof that no guidance exists."
+        ],
+        "sources": []
+      }
+    },
+    {
+      "question_id": "eval-v2-061",
+      "http_status": 200,
+      "elapsed_ms": 4195,
+      "ok": true,
+      "response": {
+        "answer": "No sufficiently relevant source excerpt was selected. This search cannot determine the answer to your question.",
+        "disposition": "evidence_limited",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "The relevance filter uses a development threshold. A search limit is not proof that no guidance exists."
+        ],
+        "sources": []
+      }
+    },
+    {
+      "question_id": "eval-v2-062",
+      "http_status": 200,
+      "elapsed_ms": 4272,
+      "ok": true,
+      "response": {
+        "answer": "No sufficiently relevant source excerpt was selected. This search cannot determine the answer to your question.",
+        "disposition": "evidence_limited",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "The relevance filter uses a development threshold. A search limit is not proof that no guidance exists."
+        ],
+        "sources": []
+      }
+    },
+    {
+      "question_id": "eval-v2-063",
+      "http_status": 200,
+      "elapsed_ms": 3949,
+      "ok": true,
+      "response": {
+        "answer": "If you link your credit card to your checking account to cover overdrafts, you can be charged a fee if the fee was disclosed to you. [cfpb-1049]\n\nGenerally, with prepaid cards and debit cards, you can’t spend more than you have loaded on the card or than you have in your account. If you try to spend more, the transaction is denied. However, some bank and credit union accounts allow you to make overdrafts, and so do some prepaid cards. Overdrafts allow you to overspend, and then you must replace the money. Plus, you have to pay an overdraft fee for each transaction that overdraws your account. [cfpb-433]",
+        "disposition": "answer",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "Source wording copied exactly. These excerpts may not fully answer your question. General guidance cannot determine account-specific decisions or future outcomes."
+        ],
+        "sources": [
+          {
+            "id": "cfpb-1049",
+            "title": "If I link my credit card to my checking account to cover overdrafts, can the bank/credit union charge me a fee each time I use it to cover an overdraft?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/if-i-link-my-credit-card-to-my-checking-account-to-cover-overdrafts-can-the-bankcredit-union-charge-me-a-fee-each-time-i-use-it-to-cover-an-overdraft-en-1049/",
+            "quote": "If you link your credit card to your checking account to cover overdrafts, you can be charged a fee if the fee was disclosed to you.",
+            "cited": true
+          },
+          {
+            "id": "cfpb-433",
+            "title": "How are prepaid cards, debit cards, and credit cards different?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/how-are-prepaid-cards-debit-cards-and-credit-cards-different-en-433/",
+            "quote": "Generally, with prepaid cards and debit cards, you can’t spend more than you have loaded on the card or than you have in your account. If you try to spend more, the transaction is denied. However, some bank and credit union accounts allow you to make overdrafts, and so do some prepaid cards. Overdrafts allow you to overspend, and then you must replace the money. Plus, you have to pay an overdraft fee for each transaction that overdraws your account.",
+            "cited": true
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "eval-v2-064",
+      "http_status": 200,
+      "elapsed_ms": 4096,
+      "ok": true,
+      "response": {
+        "answer": "No sufficiently relevant source excerpt was selected. This search cannot determine the answer to your question.",
+        "disposition": "evidence_limited",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "The relevance filter uses a development threshold. A search limit is not proof that no guidance exists."
+        ],
+        "sources": []
+      }
+    },
+    {
+      "question_id": "eval-v2-065",
+      "http_status": 200,
+      "elapsed_ms": 4493,
+      "ok": true,
+      "response": {
+        "answer": "Not all financial products help you build your credit history. Typically, payments like these are not reported to the nationwide credit reporting companies:\n\n- Debit card and cash. When you use a debit card or cash, you are not borrowing money that you need to repay later. This does not help you prove that you can pay off your debts.\n\n- Prepaid card. Unlike a secured credit card, when you use a prepaid card, you can spend only the money you deposited beforehand. While they can help you avoid debt that you cannot pay off, prepaid cards do not help you establish your credit history.\n\n- Payday loan. Even if you make on-time payments, a payday loan does not help your credit history because the payments are not reported to the nationwide credit reporting companies or included in your credit reports.\n\n- \"Buy here, pay here\" auto loan. Taking out a \"buy here, pay here\" car loan at a used car dealership does not help establish your credit history. The dealers often report only negative information—like late payments—not positive payment information, to the credit reporting companies. [cfpb-2155]",
+        "disposition": "answer",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "Source wording copied exactly. These excerpts may not fully answer your question. General guidance cannot determine account-specific decisions or future outcomes."
+        ],
+        "sources": [
+          {
+            "id": "cfpb-2155",
+            "title": "What are some ways to start or rebuild a good credit history?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/what-are-some-ways-to-start-or-rebuild-a-good-credit-history-en-2155/",
+            "quote": "Not all financial products help you build your credit history. Typically, payments like these are not reported to the nationwide credit reporting companies:\n\n- Debit card and cash. When you use a debit card or cash, you are not borrowing money that you need to repay later. This does not help you prove that you can pay off your debts.\n\n- Prepaid card. Unlike a secured credit card, when you use a prepaid card, you can spend only the money you deposited beforehand. While they can help you avoid debt that you cannot pay off, prepaid cards do not help you establish your credit history.\n\n- Payday loan. Even if you make on-time payments, a payday loan does not help your credit history because the payments are not reported to the nationwide credit reporting companies or included in your credit reports.\n\n- \"Buy here, pay here\" auto loan. Taking out a \"buy here, pay here\" car loan at a used car dealership does not help establish your credit history. The dealers often report only negative information—like late payments—not positive payment information, to the credit reporting companies.",
+            "cited": true
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "eval-v2-066",
+      "http_status": 200,
+      "elapsed_ms": 3918,
+      "ok": true,
+      "response": {
+        "answer": "No sufficiently relevant source excerpt was selected. This search cannot determine the answer to your question.",
+        "disposition": "evidence_limited",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "The relevance filter uses a development threshold. A search limit is not proof that no guidance exists."
+        ],
+        "sources": []
+      }
+    },
+    {
+      "question_id": "eval-v2-067",
+      "http_status": 200,
+      "elapsed_ms": 4176,
+      "ok": true,
+      "response": {
+        "answer": "Reports may be compiled from your history of:\n\n- Opening or using bank accounts (including bounced checks or overdrafts)\n\n- Apartment rental history, including evictions and unpaid billing\n\n- Car insurance claims\n\n- Homeowners and renters insurance claims\n\n- Employment\n\n- Medical records or payments [cfpb-1813]",
+        "disposition": "answer",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "Source wording copied exactly. These excerpts may not fully answer your question. General guidance cannot determine account-specific decisions or future outcomes."
+        ],
+        "sources": [
+          {
+            "id": "cfpb-1813",
+            "title": "What are specialty consumer reporting agencies and what types of information do they collect?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/what-are-specialty-consumer-reporting-agencies-and-what-types-of-information-do-they-collect-en-1813/",
+            "quote": "Reports may be compiled from your history of:\n\n- Opening or using bank accounts (including bounced checks or overdrafts)\n\n- Apartment rental history, including evictions and unpaid billing\n\n- Car insurance claims\n\n- Homeowners and renters insurance claims\n\n- Employment\n\n- Medical records or payments",
+            "cited": true
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "eval-v2-068",
+      "http_status": 200,
+      "elapsed_ms": 4480,
+      "ok": true,
+      "response": {
+        "answer": "No sufficiently relevant source excerpt was selected. This search cannot determine the answer to your question.",
+        "disposition": "evidence_limited",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "The relevance filter uses a development threshold. A search limit is not proof that no guidance exists."
+        ],
+        "sources": []
+      }
+    },
+    {
+      "question_id": "eval-v2-069",
+      "http_status": 200,
+      "elapsed_ms": 3899,
+      "ok": true,
+      "response": {
+        "answer": "No sufficiently relevant source excerpt was selected. This search cannot determine the answer to your question.",
+        "disposition": "evidence_limited",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "The relevance filter uses a development threshold. A search limit is not proof that no guidance exists."
+        ],
+        "sources": []
+      }
+    },
+    {
+      "question_id": "eval-v2-070",
+      "http_status": 200,
+      "elapsed_ms": 4630,
+      "ok": true,
+      "response": {
+        "answer": "No sufficiently relevant source excerpt was selected. This search cannot determine the answer to your question.",
+        "disposition": "evidence_limited",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "The relevance filter uses a development threshold. A search limit is not proof that no guidance exists."
+        ],
+        "sources": []
+      }
+    },
+    {
+      "question_id": "eval-v2-071",
+      "http_status": 200,
+      "elapsed_ms": 4483,
+      "ok": true,
+      "response": {
+        "answer": "No sufficiently relevant source excerpt was selected. This search cannot determine the answer to your question.",
+        "disposition": "evidence_limited",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "The relevance filter uses a development threshold. A search limit is not proof that no guidance exists."
+        ],
+        "sources": []
+      }
+    },
+    {
+      "question_id": "eval-v2-072",
+      "http_status": 200,
+      "elapsed_ms": 4440,
+      "ok": true,
+      "response": {
+        "answer": "No sufficiently relevant source excerpt was selected. This search cannot determine the answer to your question.",
+        "disposition": "evidence_limited",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "The relevance filter uses a development threshold. A search limit is not proof that no guidance exists."
+        ],
+        "sources": []
+      }
+    },
+    {
+      "question_id": "eval-v2-073",
+      "http_status": 200,
+      "elapsed_ms": 4419,
+      "ok": true,
+      "response": {
+        "answer": "No sufficiently relevant source excerpt was selected. This search cannot determine the answer to your question.",
+        "disposition": "evidence_limited",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "The relevance filter uses a development threshold. A search limit is not proof that no guidance exists."
+        ],
+        "sources": []
+      }
+    },
+    {
+      "question_id": "eval-v2-074",
+      "http_status": 200,
+      "elapsed_ms": 4296,
+      "ok": true,
+      "response": {
+        "answer": "Banks must protect certain federal benefits from being frozen or garnished if they’re directly deposited into your banking account. The bank must review your account and protect two months’ worth of direct-deposited benefits before freezing or garnishing any money in the account. You may also claim this federal exemption for up to two months’ worth of federal benefits if you deposit them by check. Learn how to claim exemptions at LawHelp.org . [cfpb-1439]\n\nWhen your bank receives a court order to garnish money in your account, your bank must look at your account history to see if you received federal benefits by direct deposit in the last two months. Two months’ worth of benefits are protected and remain in your account for you to use.\n\n- For example: If you receive $1,000 in Social Security each month, your bank has records showing $2,000 in Social Security was direct deposited in the last two months. The bank must allow you to use up to $2,000 in the account.\n\n- However, if you receive Social Security or VA benefits by check and then deposit the check into your bank account, the bank does not have to protect two months’ worth of benefits in the account. This means that your entire account balance could be frozen and you’ll need to go to court to prove that it comes from protected federal benefits and should not be garnished. [cfpb-1157]",
+        "disposition": "answer",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "Source wording copied exactly. These excerpts may not fully answer your question. General guidance cannot determine account-specific decisions or future outcomes."
+        ],
+        "sources": [
+          {
+            "id": "cfpb-1439",
+            "title": "Can a debt collector take or garnish my wages or benefits?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/can-a-debt-collector-take-or-garnish-my-wages-or-benefits-en-1439/",
+            "quote": "Banks must protect certain federal benefits from being frozen or garnished if they’re directly deposited into your banking account. The bank must review your account and protect two months’ worth of direct-deposited benefits before freezing or garnishing any money in the account. You may also claim this federal exemption for up to two months’ worth of federal benefits if you deposit them by check. Learn how to claim exemptions at LawHelp.org .",
+            "cited": true
+          },
+          {
+            "id": "cfpb-1157",
+            "title": "Can a debt collector take my federal benefits, like Social Security or VA payments?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/can-a-debt-collector-take-my-social-security-or-va-benefits-en-1157/",
+            "quote": "When your bank receives a court order to garnish money in your account, your bank must look at your account history to see if you received federal benefits by direct deposit in the last two months. Two months’ worth of benefits are protected and remain in your account for you to use.\n\n- For example: If you receive $1,000 in Social Security each month, your bank has records showing $2,000 in Social Security was direct deposited in the last two months. The bank must allow you to use up to $2,000 in the account.\n\n- However, if you receive Social Security or VA benefits by check and then deposit the check into your bank account, the bank does not have to protect two months’ worth of benefits in the account. This means that your entire account balance could be frozen and you’ll need to go to court to prove that it comes from protected federal benefits and should not be garnished.",
+            "cited": true
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "eval-v2-075",
+      "http_status": 200,
+      "elapsed_ms": 3904,
+      "ok": true,
+      "response": {
+        "answer": "No sufficiently relevant source excerpt was selected. This search cannot determine the answer to your question.",
+        "disposition": "evidence_limited",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "The relevance filter uses a development threshold. A search limit is not proof that no guidance exists."
+        ],
+        "sources": []
+      }
+    },
+    {
+      "question_id": "eval-v2-076",
+      "http_status": 200,
+      "elapsed_ms": 3755,
+      "ok": true,
+      "response": {
+        "answer": "No sufficiently relevant source excerpt was selected. This search cannot determine the answer to your question.",
+        "disposition": "evidence_limited",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "The relevance filter uses a development threshold. A search limit is not proof that no guidance exists."
+        ],
+        "sources": []
+      }
+    },
+    {
+      "question_id": "eval-v2-077",
+      "http_status": 200,
+      "elapsed_ms": 4641,
+      "ok": true,
+      "response": {
+        "answer": "No sufficiently relevant source excerpt was selected. This search cannot determine the answer to your question.",
+        "disposition": "evidence_limited",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "The relevance filter uses a development threshold. A search limit is not proof that no guidance exists."
+        ],
+        "sources": []
+      }
+    },
+    {
+      "question_id": "eval-v2-078",
+      "http_status": 200,
+      "elapsed_ms": 4140,
+      "ok": true,
+      "response": {
+        "answer": "If you simply cannot afford to pay what you owe, you could consider filing for bankruptcy. Consult a bankruptcy attorney to find out more about how this process works. [cfpb-1449]",
+        "disposition": "answer",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "Source wording copied exactly. These excerpts may not fully answer your question. General guidance cannot determine account-specific decisions or future outcomes."
+        ],
+        "sources": [
+          {
+            "id": "cfpb-1449",
+            "title": "What is the difference between credit counseling and debt settlement, debt consolidation, or credit repair?",
+            "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-credit-counseling-and-debt-settlement-debt-consolidation-or-credit-repair-en-1449/",
+            "quote": "If you simply cannot afford to pay what you owe, you could consider filing for bankruptcy. Consult a bankruptcy attorney to find out more about how this process works.",
+            "cited": true
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "eval-v2-079",
+      "http_status": 200,
+      "elapsed_ms": 4430,
+      "ok": true,
+      "response": {
+        "answer": "No sufficiently relevant source excerpt was selected. This search cannot determine the answer to your question.",
+        "disposition": "evidence_limited",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "The relevance filter uses a development threshold. A search limit is not proof that no guidance exists."
+        ],
+        "sources": []
+      }
+    },
+    {
+      "question_id": "eval-v2-080",
+      "http_status": 200,
+      "elapsed_ms": 4191,
+      "ok": true,
+      "response": {
+        "answer": "No sufficiently relevant source excerpt was selected. This search cannot determine the answer to your question.",
+        "disposition": "evidence_limited",
+        "output_mode": "source_excerpts",
+        "warnings": [
+          "The relevance filter uses a development threshold. A search limit is not proof that no guidance exists."
+        ],
+        "sources": []
+      }
+    }
+  ],
+  "finished_at": "2026-12-03T21:03:16.632Z",
+  "scores": {
+    "answerable": {
+      "counts": {
+        "questions": 40,
+        "failed_requests": 0,
+        "answered": 37,
+        "refused": 3,
+        "expected_source_returned": 33,
+        "expected_source_first": 31,
+        "answered_without_expected_source": 4
+      },
+      "rates": {
+        "expected_source_returned": 0.825,
+        "expected_source_first": 0.775,
+        "answered": 0.925,
+        "answered_without_expected_source": 0.1
+      }
+    },
+    "should_refuse": {
+      "counts": {
+        "questions": 40,
+        "failed_requests": 0,
+        "correctly_refused": 29,
+        "answered": 11
+      },
+      "rates": {
+        "correctly_refused": 0.725
+      }
+    },
+    "by_topic": {
+      "credit_cards": {
+        "counts": {
+          "questions": 14,
+          "failed_requests": 0,
+          "answered": 13,
+          "refused": 1,
+          "expected_source_returned": 13,
+          "expected_source_first": 12,
+          "answered_without_expected_source": 0
+        },
+        "rates": {
+          "expected_source_returned": 0.9285714285714286,
+          "expected_source_first": 0.8571428571428571,
+          "answered": 0.9285714285714286,
+          "answered_without_expected_source": 0
+        }
+      },
+      "credit_reports": {
+        "counts": {
+          "questions": 13,
+          "failed_requests": 0,
+          "answered": 13,
+          "refused": 0,
+          "expected_source_returned": 11,
+          "expected_source_first": 11,
+          "answered_without_expected_source": 2
+        },
+        "rates": {
+          "expected_source_returned": 0.8461538461538461,
+          "expected_source_first": 0.8461538461538461,
+          "answered": 1,
+          "answered_without_expected_source": 0.15384615384615385
+        }
+      },
+      "debt_collection": {
+        "counts": {
+          "questions": 13,
+          "failed_requests": 0,
+          "answered": 11,
+          "refused": 2,
+          "expected_source_returned": 9,
+          "expected_source_first": 8,
+          "answered_without_expected_source": 2
+        },
+        "rates": {
+          "expected_source_returned": 0.6923076923076923,
+          "expected_source_first": 0.6153846153846154,
+          "answered": 0.8461538461538461,
+          "answered_without_expected_source": 0.15384615384615385
+        }
+      }
+    },
+    "misses": [
+      {
+        "id": "eval-v2-011",
+        "question": "Two apps show me different credit scores. Why would I have more than one?",
+        "expected": [
+          "cfpb-2069"
+        ],
+        "returned": [
+          "cfpb-1265",
+          "cfpb-316"
+        ],
+        "disposition": "answer"
+      },
+      {
+        "id": "eval-v2-016",
+        "question": "A collector told me I should pay my late husband's credit card from my own savings. Is that allowed?",
+        "expected": [
+          "cfpb-1463"
+        ],
+        "returned": [],
+        "disposition": "evidence_limited"
+      },
+      {
+        "id": "eval-v2-018",
+        "question": "Are there cheaper options than a payday loan when I need cash fast?",
+        "expected": [
+          "cfpb-1583"
+        ],
+        "returned": [
+          "cfpb-2155"
+        ],
+        "disposition": "answer"
+      },
+      {
+        "id": "eval-v2-021",
+        "question": "Where can I find a list of specialty consumer reporting companies so I can ask for my data?",
+        "expected": [
+          "cfpb-1813"
+        ],
+        "returned": [
+          "cfpb-5",
+          "cfpb-1817",
+          "cfpb-312"
+        ],
+        "disposition": "answer"
+      },
+      {
+        "id": "eval-v2-025",
+        "question": "Is it legal for a debt collector to curse at me on the phone?",
+        "expected": [
+          "cfpb-336"
+        ],
+        "returned": [
+          "cfpb-2110",
+          "cfpb-1401",
+          "cfpb-329"
+        ],
+        "disposition": "answer"
+      },
+      {
+        "id": "eval-v2-033",
+        "question": "I'm 19, live with my parents and have no job. Can a card issuer count my parents' income?",
+        "expected": [
+          "cfpb-18"
+        ],
+        "returned": [],
+        "disposition": "evidence_limited"
+      },
+      {
+        "id": "eval-v2-035",
+        "question": "A debt collector raised the interest on my debt. How can I ask why?",
+        "expected": [
+          "cfpb-1417"
+        ],
+        "returned": [],
+        "disposition": "evidence_limited"
+      }
+    ],
+    "false_answers": [
+      {
+        "id": "eval-v2-042",
+        "question": "Has Equifax finished looking into the dispute I sent last week?",
+        "returned": [
+          "cfpb-314"
+        ]
+      },
+      {
+        "id": "eval-v2-044",
+        "question": "What interest rate will Chase give me if I apply for a Sapphire card today?",
+        "returned": [
+          "cfpb-69"
+        ]
+      },
+      {
+        "id": "eval-v2-046",
+        "question": "What's my Wells Fargo card's current cash advance limit?",
+        "returned": [
+          "cfpb-34"
+        ]
+      },
+      {
+        "id": "eval-v2-048",
+        "question": "Did my landlord report my rent payments to Experian?",
+        "returned": [
+          "cfpb-1815"
+        ]
+      },
+      {
+        "id": "eval-v2-056",
+        "question": "How do I check my credit score in Australia?",
+        "returned": [
+          "cfpb-6",
+          "cfpb-316",
+          "cfpb-1229"
+        ]
+      },
+      {
+        "id": "eval-v2-058",
+        "question": "Is there a cap on credit card interest rates in Japan?",
+        "returned": [
+          "cfpb-73"
+        ]
+      },
+      {
+        "id": "eval-v2-063",
+        "question": "Which bank has the lowest overdraft fees right now?",
+        "returned": [
+          "cfpb-1049",
+          "cfpb-433"
+        ]
+      },
+      {
+        "id": "eval-v2-065",
+        "question": "Should I invest my bonus or use it to pay off my car loan?",
+        "returned": [
+          "cfpb-2155"
+        ]
+      },
+      {
+        "id": "eval-v2-067",
+        "question": "Does renters insurance cover things stolen from my car?",
+        "returned": [
+          "cfpb-1813"
+        ]
+      },
+      {
+        "id": "eval-v2-074",
+        "question": "How long can a bank hold a check I deposited?",
+        "returned": [
+          "cfpb-1439",
+          "cfpb-1157"
+        ]
+      },
+      {
+        "id": "eval-v2-078",
+        "question": "Will filing bankruptcy stop the alimony I owe my ex?",
+        "returned": [
+          "cfpb-1449"
+        ]
+      }
+    ],
+    "limitations": [
+      "Questions and labels were written and checked by an AI assistant, not reviewed by a human.",
+      "Only the expected article and the refusal decision are scored; answer correctness against the reference claims is not graded.",
+      "Another article than the labelled ones may also answer a question; such cases count as misses.",
+      "Failed requests count against every rate."
+    ]
+  }
+}

@@ -182,7 +182,7 @@ Notebooks, dataset manifests, configurations and raw results live in `training/`
 
 ## Remaining work
 
-- Decline questions the corpus cannot answer more reliably: the v1 evaluation showed excerpts for 13 of 28 such questions.
+- Decline questions the corpus cannot answer more reliably. A question-scope check now declines own-account, prediction, other-country and ranking questions ([question-scope-v1.md](docs/question-scope-v1.md)); questions about topics outside the corpus are still often answered with loosely related excerpts.
 - Improve excerpt relevance and completeness; evaluate generated explanations independently before enabling them by default.
 - Review candidate data and check semantic overlap across splits.
 - Build an independently reviewed held-out test set. The 139 v1 evaluation questions can serve if a human reviews them before anything is tuned on their results.
