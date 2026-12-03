@@ -2,7 +2,7 @@ import vocabulary from "./excerpt-vocabulary.json" with { type: "json" };
 import { assessExcerptFocus, EXCERPT_FOCUS_VERSION } from "./excerpt-focus.mjs";
 import { assessQuestionScope, SCOPE_MESSAGES } from "./question-scope.mjs";
 
-export const EXCERPT_POLICY_VERSION = "source-excerpts-v4-question-scope";
+export const EXCERPT_POLICY_VERSION = "source-excerpts-v5-no-repeated-paragraphs";
 // Development calibration only: logits are not probabilities or correctness scores.
 export const EXCERPT_POLICY = Object.freeze({ minimum_logit: -5, score_margin: 2, max_units: 3 });
 
@@ -42,14 +42,28 @@ export function renderExcerpts(passages, candidates, rankings, policy = EXCERPT_
       if (seenText.has(key)) return false;
       seenText.add(key); return true;
     }).slice(0, policy.max_units);
+  // Neighbouring chunks of one article overlap, so two selected excerpts can repeat a
+  // paragraph or list item. Show each once per article; every paragraph kept is still
+  // exact source text. Selection and selected_units are unchanged.
+  const shownBySource = new Map();
+  const shown = selected.map(unit => {
+    const shownParts = shownBySource.get(unit.source_id) ?? new Set();
+    shownBySource.set(unit.source_id, shownParts);
+    const parts = unit.text.split(/\r?\n[ \t]*\r?\n/u).filter(part => {
+      const key = part.normalize("NFKC").replace(/\s+/gu, " ").trim().toLowerCase();
+      if (!key || shownParts.has(key)) return false;
+      shownParts.add(key); return true;
+    });
+    return { unit, text: parts.join("\n\n") };
+  }).filter(item => item.text);
   const sources = [];
-  for (const unit of selected) {
+  for (const { unit, text } of shown) {
     const previous = sources.find(source => source.id === unit.source_id);
-    if (previous) previous.quote += "\n\n" + unit.text;
-    else sources.push({ id: unit.source_id, title: unit.title, url: unit.url, quote: unit.text, cited: true });
+    if (previous) previous.quote += "\n\n" + text;
+    else sources.push({ id: unit.source_id, title: unit.title, url: unit.url, quote: text, cited: true });
   }
   return {
-    answer: selected.length ? selected.map(unit => `${unit.text} [${unit.source_id}]`).join("\n\n") :
+    answer: selected.length ? shown.map(({ unit, text }) => `${text} [${unit.source_id}]`).join("\n\n") :
       !inScope ? SCOPE_MESSAGES[scope.reason] :
       "No sufficiently relevant source excerpt was selected. This search cannot determine the answer to your question.",
     disposition: selected.length ? "answer" : "evidence_limited",

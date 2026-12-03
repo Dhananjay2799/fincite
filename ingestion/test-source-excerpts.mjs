@@ -62,3 +62,19 @@ test("multiple complementary units retain source grouping and a bounded result c
   assert.equal(result.sources.length, 1);
   assert.equal(result.sources[0].quote.split("\n\n").length, 3);
 });
+
+test("a paragraph repeated by overlapping chunks of one article is shown once", () => {
+  // Two overlapping chunks of the same article: the shared list item would otherwise appear twice.
+  const first = passage("- Tell the collector if you can't take calls at work.\n\n- A collector who knows that may not call you there.");
+  const second = passage("Can collectors contact my workplace?\n\n- Collectors may ask your employer for your address.\n\n- Tell the collector if you can't take calls at work.");
+  const units = buildEvidenceUnits([first, second]);
+  assert.equal(units.length, 2);
+  const result = renderExcerpts([first, second], units, units.map((unit, i) => ({ unit_id: unit.unit_id, score: 5 - i })));
+  assert.equal(result.sources.length, 1);
+  assert.equal(result.sources[0].quote.match(/can't take calls at work/gu).length, 1);
+  assert.equal(result.answer.match(/can't take calls at work/gu).length, 1);
+  assert.match(result.sources[0].quote, /may ask your employer/u);
+  assert.equal(result.selected_units.length, 2);
+  // Every paragraph shown is exact source text.
+  for (const part of result.sources[0].quote.split("\n\n")) assert.ok(first.chunk_text.includes(part) || second.chunk_text.includes(part), part);
+});
