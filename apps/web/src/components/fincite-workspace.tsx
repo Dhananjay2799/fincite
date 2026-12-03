@@ -341,69 +341,118 @@ export default function FinCiteWorkspace() {
                             : "Experimental model response"}
                       </span>
                     </div>
-                    {turn.result.disposition === "evidence_limited" ? (
-                      <p className={styles.limitBadge}>
-                        <Icon name="shield" size={16} />
-                        {turn.isPreview
-                          ? "The evidence has a limit here"
-                          : turn.result.output_mode === "source_excerpts"
-                            ? "Search limit"
-                            : "Model reported an evidence limit"}
-                      </p>
-                    ) : null}
-                    <div className={styles.answerBody}>
-                      {turn.result.answer.split("\n\n").map((paragraph, paragraphIndex) => (
-                        <p
-                          key={paragraphIndex}
-                          style={turn.result.output_mode === "source_excerpts" ? { whiteSpace: "pre-wrap" } : undefined}
-                        >
-                          {paragraph}
-                        </p>
-                      ))}
-                    </div>
-                    {turn.result.warnings?.map((warning, i) => (
-                      <p key={i} className={styles.limitBadge} role="status">
-                        {warning}
-                      </p>
-                    ))}
-                    {turn.result.sources.length ? (
-                      <div className={styles.sources}>
-                        <p className={styles.sourceHeading}>
-                          <Icon name="book" size={15} />
-                          {turn.isPreview
-                            ? "Sources for this example"
-                            : turn.result.output_mode === "source_excerpts"
-                              ? "Sources · exact excerpt wording checked"
-                              : "Retrieved passages · citation support is not verified"}
-                        </p>
-                        {turn.result.sources.map((source, sourceIndex) => (
-                          <details className={styles.sourceCard} key={source.id}>
-                            <summary>
-                              <span className={styles.sourceNumber}>{sourceIndex + 1}</span>
-                              <span>
-                                <small>
-                                  {turn.isPreview
-                                    ? "CONSUMER FINANCIAL PROTECTION BUREAU"
-                                    : `${source.id} · ${source.cited ? (turn.result.output_mode === "source_excerpts" ? "Excerpt source" : "Cited by model") : "Retrieved only"}`}
-                                </small>
-                                <strong>{source.title}</strong>
-                              </span>
-                              <span className={styles.expandLabel}>
-                                Passage <span aria-hidden="true">⌄</span>
-                              </span>
-                            </summary>
-                            <div className={styles.sourceContent}>
-                              <blockquote>{source.quote}</blockquote>
-                              <a href={source.url} target="_blank" rel="noopener noreferrer">
-                                Read the full CFPB article
-                                <Icon name="external" size={14} />
-                              </a>
-                            </div>
-                          </details>
-                        ))}
-                      </div>
+                    {!turn.isPreview && turn.result.output_mode === "source_excerpts" ? (
+                      turn.result.disposition === "evidence_limited" ? (
+                        <div className={styles.limitBox} role="status">
+                          <strong>
+                            <Icon name="shield" size={16} />
+                            No answer from the CFPB sources
+                          </strong>
+                          <p>{turn.result.answer}</p>
+                          {turn.result.warnings?.length ? <small>{turn.result.warnings.join(" ")}</small> : null}
+                        </div>
+                      ) : (
+                        <>
+                          {turn.result.warnings?.length ? (
+                            <p className={styles.excerptNote}>
+                              <Icon name="shield" size={14} />
+                              <span>{turn.result.warnings.join(" ")}</span>
+                            </p>
+                          ) : null}
+                          {/* Each excerpt is shown once, inside its source, instead of again as answer text. */}
+                          <div className={styles.excerptList}>
+                            {turn.result.sources.map((source, sourceIndex) => (
+                              <section
+                                className={styles.excerptCard}
+                                key={source.id}
+                                aria-label={`Excerpt ${sourceIndex + 1} from ${source.title}`}
+                              >
+                                <div className={styles.excerptCardHeader}>
+                                  <span className={styles.sourceNumber}>{sourceIndex + 1}</span>
+                                  <span>
+                                    <small>{source.id} · CFPB article</small>
+                                    <strong>{source.title}</strong>
+                                  </span>
+                                </div>
+                                <blockquote>{source.quote}</blockquote>
+                                <a href={source.url} target="_blank" rel="noopener noreferrer">
+                                  Read the full CFPB article
+                                  <Icon name="external" size={14} />
+                                </a>
+                              </section>
+                            ))}
+                          </div>
+                        </>
+                      )
                     ) : (
-                      <p className={styles.noSources}>No supporting source cited.</p>
+                      <>
+                        {turn.result.disposition === "evidence_limited" ? (
+                          <p className={styles.limitBadge}>
+                            <Icon name="shield" size={16} />
+                            {turn.isPreview
+                              ? "The evidence has a limit here"
+                              : turn.result.output_mode === "source_excerpts"
+                                ? "Search limit"
+                                : "Model reported an evidence limit"}
+                          </p>
+                        ) : null}
+                        <div className={styles.answerBody}>
+                          {turn.result.answer.split("\n\n").map((paragraph, paragraphIndex) => (
+                            <p
+                              key={paragraphIndex}
+                              style={
+                                turn.result.output_mode === "source_excerpts" ? { whiteSpace: "pre-wrap" } : undefined
+                              }
+                            >
+                              {paragraph}
+                            </p>
+                          ))}
+                        </div>
+                        {turn.result.warnings?.map((warning, i) => (
+                          <p key={i} className={styles.limitBadge} role="status">
+                            {warning}
+                          </p>
+                        ))}
+                        {turn.result.sources.length ? (
+                          <div className={styles.sources}>
+                            <p className={styles.sourceHeading}>
+                              <Icon name="book" size={15} />
+                              {turn.isPreview
+                                ? "Sources for this example"
+                                : turn.result.output_mode === "source_excerpts"
+                                  ? "Sources · exact excerpt wording checked"
+                                  : "Retrieved passages · citation support is not verified"}
+                            </p>
+                            {turn.result.sources.map((source, sourceIndex) => (
+                              <details className={styles.sourceCard} key={source.id}>
+                                <summary>
+                                  <span className={styles.sourceNumber}>{sourceIndex + 1}</span>
+                                  <span>
+                                    <small>
+                                      {turn.isPreview
+                                        ? "CONSUMER FINANCIAL PROTECTION BUREAU"
+                                        : `${source.id} · ${source.cited ? (turn.result.output_mode === "source_excerpts" ? "Excerpt source" : "Cited by model") : "Retrieved only"}`}
+                                    </small>
+                                    <strong>{source.title}</strong>
+                                  </span>
+                                  <span className={styles.expandLabel}>
+                                    Passage <span aria-hidden="true">⌄</span>
+                                  </span>
+                                </summary>
+                                <div className={styles.sourceContent}>
+                                  <blockquote>{source.quote}</blockquote>
+                                  <a href={source.url} target="_blank" rel="noopener noreferrer">
+                                    Read the full CFPB article
+                                    <Icon name="external" size={14} />
+                                  </a>
+                                </div>
+                              </details>
+                            ))}
+                          </div>
+                        ) : (
+                          <p className={styles.noSources}>No supporting source cited.</p>
+                        )}
+                      </>
                     )}
                     <div className={styles.answerFooter}>
                       <button onClick={() => copyAnswer(index, turn)}>
