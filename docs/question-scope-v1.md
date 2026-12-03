@@ -58,18 +58,34 @@ about topics outside the corpus.
 ## The fair test: v2
 
 `evaluation/datasets/source-eval-v2.jsonl`: 80 questions (40 answerable, 40 should refuse),
-frozen in `00866b8` before the rules were written. It was run once on the live site before
-this change (`evaluation/results/source-eval-v2-before-20261203.json`):
+frozen in `00866b8` before the rules were written. Run once on the live site before the
+change (production `2939de3`) and once after it (production `ecab71a`, PR #16), with no
+failed requests either time.
 
-| v2, before | Result |
-| --- | ---: |
-| Answerable: an expected article shown | 33 / 40 |
-| Answerable: an expected article first | 31 / 40 |
-| Answerable: declined although an article answers it | 3 / 40 |
-| Should refuse: correctly declined | 29 / 40 |
+| v2 (80 questions) | Before | After |
+| --- | ---: | ---: |
+| Should refuse: correctly declined | 29 / 40 | 33 / 40 |
+| Answerable: an expected article shown | 33 / 40 | 33 / 40 |
+| Answerable: an expected article first | 31 / 40 | 31 / 40 |
+| Answerable: declined although an article answers it | 3 / 40 | 3 / 40 |
 
-Only these totals were looked at before the rules were final. The same questions are run
-once more after this change is deployed, and both results are recorded together.
+Only four answers changed, all correct new declines: a card's current cash-advance limit,
+checking a credit score in Australia, Japan's interest-rate cap, and which bank has the
+lowest overdraft fees right now. No answerable question changed.
+
+The check fixed 4 of the 11 v2 questions that were wrongly answered, against 10 of 13 on
+v1, which the rules were tuned on. The gap is what tuning on a development set looks
+like. Of the seven v2 should-refuse questions still answered, three are own-account
+questions in phrasings the rules do not cover ("Has Equifax finished looking into the
+dispute I sent last week?", "What interest rate will Chase give me if I apply for a
+Sapphire card today?", "Did my landlord report my rent payments to Experian?"), one is a
+personal choice without a dollar figure, and three are topics outside the corpus (renters
+insurance, check holds, alimony in bankruptcy).
+
+Results: `evaluation/results/source-eval-v2-before-20261203.json` and
+`evaluation/results/source-eval-v2-after-20261203.json`. Now that v2's misses are known,
+changing the rules to catch them would make v2 development data too; a later claim of
+improvement needs fresh questions.
 
 ## Limits
 

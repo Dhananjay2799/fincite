@@ -61,6 +61,18 @@ On 2 December 2026 the live site was asked 139 new questions that had never been
 
 Finding the right article works for most everyday questions; declining questions the corpus cannot answer is the main weakness. The questions and labels were written and checked by an AI assistant, not reviewed by a human, and only the article shown and the decline decision are scored, not answer correctness. So this is a development evaluation, not the formal held-out test described below. [Method, misses and limits](docs/source-eval-v1.md).
 
+### Declining out-of-scope questions (v2, 80 new questions)
+
+A question-scope check added after the v1 evaluation declines questions about the person's own account, predictions, other countries and rankings. On 80 further questions written and frozen before the check, run on the live site before and after it:
+
+| Check | Before | After |
+| --- | ---: | ---: |
+| Should refuse: correctly declined | 29 / 40 | 33 / 40 |
+| Answerable: an expected article shown | 33 / 40 | 33 / 40 |
+| Answerable: wrongly declined | 3 / 40 | 3 / 40 |
+
+The check caught 4 of the 11 wrong answers and changed nothing else; questions on topics outside the corpus are still often answered with loosely related excerpts. Same limits as above: assistant-written, not human-reviewed. [Details](docs/question-scope-v1.md).
+
 ## Corpus expansion comparison
 
 The corpus grew from 8 to 163 articles without changing the extractor, retrieval or selection policy. On 59 development questions run through the hosted responder against a local stand-in database:
