@@ -38,3 +38,11 @@ test("the input is not modified", () => {
   toPublicAnswer(full);
   assert.deepEqual(full, copy);
 });
+
+test("a small-talk reply keeps its help flag and drops its diagnostics", () => {
+  const help = { answer: "Hi! FinCite answers general questions.", disposition: "evidence_limited", output_mode: "source_excerpts",
+    answer_origin: "fixed_help_message", reply_kind: "help", warnings: [], sources: [],
+    small_talk: { version: "small-talk-v1", kind: "greeting" }, selected_units: [] };
+  assert.deepEqual(toPublicAnswer(help), { answer: help.answer, disposition: "evidence_limited", output_mode: "source_excerpts",
+    warnings: [], reply_kind: "help", sources: [] });
+});

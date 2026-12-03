@@ -73,6 +73,8 @@ A question-scope check added after the v1 evaluation declines questions about th
 
 The check caught 4 of the 11 wrong answers and changed nothing else; questions on topics outside the corpus are still often answered with loosely related excerpts. Same limits as above: assistant-written, not human-reviewed. [Details](docs/question-scope-v1.md).
 
+Greetings and questions about FinCite itself ("How are you?", "What can you do?") get a short reply that explains what FinCite covers, with example questions, instead of a "no answer" notice.
+
 ## Corpus expansion comparison
 
 The corpus grew from 8 to 163 articles without changing the extractor, retrieval or selection policy. On 59 development questions run through the hosted responder against a local stand-in database:

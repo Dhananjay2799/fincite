@@ -87,6 +87,17 @@ Results: `evaluation/results/source-eval-v2-before-20261203.json` and
 changing the rules to catch them would make v2 development data too; a later claim of
 improvement needs fresh questions.
 
+## Greetings and questions about FinCite
+
+`ingestion/small-talk.mjs` (`small-talk-v1`) runs before the scope rules. A message made
+only of greetings, thanks or questions about FinCite itself ("How are you?", "What can
+you do?", "Thanks!") gets a short fixed reply that says what FinCite covers, with three
+example questions on the page, instead of a "no answer" notice. The reply has no sources
+and the disposition `evidence_limited`, so evaluation scoring is unchanged. A real
+question that starts with a greeting ("Hi, can a debt collector call me at work?") is
+searched as usual. None of the 359 earlier development and evaluation questions is
+treated as small talk.
+
 ## Limits
 
 - Lexical rules miss rephrasings and will decline some answerable phrasings they were not

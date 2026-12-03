@@ -1,8 +1,9 @@
 import vocabulary from "./excerpt-vocabulary.json" with { type: "json" };
 import { assessExcerptFocus, EXCERPT_FOCUS_VERSION } from "./excerpt-focus.mjs";
 import { assessQuestionScope, SCOPE_MESSAGES } from "./question-scope.mjs";
+import { detectSmallTalk, SMALL_TALK_MESSAGES, SMALL_TALK_VERSION } from "./small-talk.mjs";
 
-export const EXCERPT_POLICY_VERSION = "source-excerpts-v5-no-repeated-paragraphs";
+export const EXCERPT_POLICY_VERSION = "source-excerpts-v6-small-talk";
 // Development calibration only: logits are not probabilities or correctness scores.
 export const EXCERPT_POLICY = Object.freeze({ minimum_logit: -5, score_margin: 2, max_units: 3 });
 
@@ -30,9 +31,11 @@ export function renderExcerpts(passages, candidates, rankings, policy = EXCERPT_
   // Copy/attribution checks above always run first. Query scope is used on live paths;
   // direct render-only callers without a question perform copying checks only.
   const focusApplied = typeof question === "string";
+  // Greetings and questions about FinCite itself get a fixed reply, not excerpts.
+  const smallTalk = focusApplied ? detectSmallTalk(question) : null;
   // Questions that no general guidance can answer are declined whatever the excerpts.
-  const scope = focusApplied ? assessQuestionScope(question) : null;
-  const inScope = !scope || scope.in_scope;
+  const scope = focusApplied && !smallTalk ? assessQuestionScope(question) : null;
+  const inScope = !smallTalk && (!scope || scope.in_scope);
   const assessments = new Map(focusApplied && inScope ? eligible.map(unit =>
     [unit.unit_id, assessExcerptFocus(question, unit, vocabulary)]) : []);
   const seenText = new Set();
@@ -64,17 +67,20 @@ export function renderExcerpts(passages, candidates, rankings, policy = EXCERPT_
   }
   return {
     answer: selected.length ? shown.map(({ unit, text }) => `${text} [${unit.source_id}]`).join("\n\n") :
+      smallTalk ? SMALL_TALK_MESSAGES[smallTalk] :
       !inScope ? SCOPE_MESSAGES[scope.reason] :
-      "No sufficiently relevant source excerpt was selected. This search cannot determine the answer to your question.",
+      "FinCite didn't find a passage in its CFPB articles that closely matches this question, so it can't answer it here.",
     disposition: selected.length ? "answer" : "evidence_limited",
-    output_mode: "source_excerpts", answer_origin: "retrieved_source_text", generation_attempts: 0,
+    output_mode: "source_excerpts", answer_origin: smallTalk ? "fixed_help_message" : "retrieved_source_text", generation_attempts: 0,
+    ...(smallTalk ? { reply_kind: "help" } : {}),
     sources,
-    warnings: [selected.length ? "Source wording copied exactly. These excerpts may not fully answer your question. General guidance cannot determine account-specific decisions or future outcomes." :
+    warnings: smallTalk ? [] : [selected.length ? "Source wording copied exactly. These excerpts may not fully answer your question. General guidance cannot determine account-specific decisions or future outcomes." :
       !inScope ? "This check uses simple wording rules and can be wrong. If you meant a general question about U.S. consumer rules, try rephrasing it." :
-      "The relevance filter uses a development threshold. A search limit is not proof that no guidance exists."],
+      "That doesn't mean the CFPB has no guidance on it. Try different wording, or search consumerfinance.gov."],
     excerpt_policy_version: EXCERPT_POLICY_VERSION,
     focus_policy_version: focusApplied ? EXCERPT_FOCUS_VERSION : null,
     focus_check_applied: focusApplied && inScope,
+    small_talk: smallTalk ? { version: SMALL_TALK_VERSION, kind: smallTalk } : null,
     question_scope: scope ? { version: scope.version, in_scope: scope.in_scope, reason: scope.reason } : null,
     focus_diagnostics: focusApplied ? { checked_units: eligible.length,
       rejected_units: [...assessments.values()].filter(value => !value.accepted).length,
@@ -87,8 +93,8 @@ export function renderExcerpts(passages, candidates, rankings, policy = EXCERPT_
 
 export async function answerWithExcerpts(question, { retrieve, buildUnits, rank, signal }) {
   signal?.throwIfAborted();
-  // No search for a question that no excerpt could answer.
-  if (!assessQuestionScope(question).in_scope) return renderExcerpts([], [], [], EXCERPT_POLICY, question);
+  // No search for small talk or for a question that no excerpt could answer.
+  if (detectSmallTalk(question) || !assessQuestionScope(question).in_scope) return renderExcerpts([], [], [], EXCERPT_POLICY, question);
   const passages = await retrieve(question);
   signal?.throwIfAborted();
   const candidates = buildUnits(passages);

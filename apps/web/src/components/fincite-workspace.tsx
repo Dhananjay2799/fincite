@@ -5,6 +5,14 @@ import { isChatAnswer, type ChatAnswer } from "@/lib/chat-types";
 import { previewExamples, type PreviewExample } from "@/lib/preview-examples";
 import styles from "./fincite-workspace.module.css";
 
+// Offered after a greeting or a question about FinCite. Each was checked on the live
+// site to return the matching CFPB article.
+const helpQuestions = [
+  "Can a debt collector call me at work?",
+  "What is a credit card grace period?",
+  "How do I dispute an error on my credit report?",
+];
+
 type IconName =
   | "card"
   | "percent"
@@ -128,9 +136,12 @@ export default function FinCiteWorkspace() {
     setTurns((items) => [...items, { question: example.question, result: example, isPreview: true }]);
     setQuestion("");
   }
-  async function submit(event: FormEvent<HTMLFormElement>) {
+  function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const text = question.trim();
+    void ask(question);
+  }
+  async function ask(value: string) {
+    const text = value.trim();
     if (!text || pending) return;
     const id = ++requestId.current;
     const abort = new AbortController();
@@ -336,13 +347,37 @@ export default function FinCiteWorkspace() {
                       <span className={styles.answerBadge}>
                         {turn.isPreview
                           ? "Curated example"
-                          : turn.result.output_mode === "source_excerpts"
-                            ? "Related source excerpts"
-                            : "Experimental model response"}
+                          : turn.result.reply_kind === "help"
+                            ? "About FinCite"
+                            : turn.result.output_mode === "source_excerpts"
+                              ? "Related source excerpts"
+                              : "Experimental model response"}
                       </span>
                     </div>
                     {!turn.isPreview && turn.result.output_mode === "source_excerpts" ? (
-                      turn.result.disposition === "evidence_limited" ? (
+                      turn.result.reply_kind === "help" ? (
+                        <div className={styles.helpBox} role="status">
+                          <strong>
+                            <Icon name="spark" size={16} />
+                            What FinCite can help with
+                          </strong>
+                          <p>{turn.result.answer}</p>
+                          <span className={styles.helpLabel}>Try one of these</span>
+                          <div className={styles.helpQuestions}>
+                            {helpQuestions.map((helpQuestion) => (
+                              <button
+                                key={helpQuestion}
+                                type="button"
+                                onClick={() => void ask(helpQuestion)}
+                                disabled={pending}
+                              >
+                                <span>{helpQuestion}</span>
+                                <Icon name="arrow" size={14} />
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      ) : turn.result.disposition === "evidence_limited" ? (
                         <div className={styles.limitBox} role="status">
                           <strong>
                             <Icon name="shield" size={16} />
