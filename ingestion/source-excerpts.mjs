@@ -1,7 +1,8 @@
 import vocabulary from "./excerpt-vocabulary.json" with { type: "json" };
 import { assessExcerptFocus, EXCERPT_FOCUS_VERSION } from "./excerpt-focus.mjs";
+import { assessQuestionScope, SCOPE_MESSAGES } from "./question-scope.mjs";
 
-export const EXCERPT_POLICY_VERSION = "source-excerpts-v3-publisher";
+export const EXCERPT_POLICY_VERSION = "source-excerpts-v4-question-scope";
 // Development calibration only: logits are not probabilities or correctness scores.
 export const EXCERPT_POLICY = Object.freeze({ minimum_logit: -5, score_margin: 2, max_units: 3 });
 
@@ -29,10 +30,13 @@ export function renderExcerpts(passages, candidates, rankings, policy = EXCERPT_
   // Copy/attribution checks above always run first. Query scope is used on live paths;
   // direct render-only callers without a question perform copying checks only.
   const focusApplied = typeof question === "string";
-  const assessments = new Map(focusApplied ? eligible.map(unit =>
+  // Questions that no general guidance can answer are declined whatever the excerpts.
+  const scope = focusApplied ? assessQuestionScope(question) : null;
+  const inScope = !scope || scope.in_scope;
+  const assessments = new Map(focusApplied && inScope ? eligible.map(unit =>
     [unit.unit_id, assessExcerptFocus(question, unit, vocabulary)]) : []);
   const seenText = new Set();
-  const selected = eligible.filter(unit => !focusApplied || assessments.get(unit.unit_id).accepted)
+  const selected = eligible.filter(unit => inScope && (!focusApplied || assessments.get(unit.unit_id).accepted))
     .filter(unit => {
       const key = unit.text.normalize("NFKC").replace(/\s+/gu, " ").trim().toLowerCase();
       if (seenText.has(key)) return false;
@@ -46,15 +50,18 @@ export function renderExcerpts(passages, candidates, rankings, policy = EXCERPT_
   }
   return {
     answer: selected.length ? selected.map(unit => `${unit.text} [${unit.source_id}]`).join("\n\n") :
+      !inScope ? SCOPE_MESSAGES[scope.reason] :
       "No sufficiently relevant source excerpt was selected. This search cannot determine the answer to your question.",
     disposition: selected.length ? "answer" : "evidence_limited",
     output_mode: "source_excerpts", answer_origin: "retrieved_source_text", generation_attempts: 0,
     sources,
     warnings: [selected.length ? "Source wording copied exactly. These excerpts may not fully answer your question. General guidance cannot determine account-specific decisions or future outcomes." :
+      !inScope ? "This check uses simple wording rules and can be wrong. If you meant a general question about U.S. consumer rules, try rephrasing it." :
       "The relevance filter uses a development threshold. A search limit is not proof that no guidance exists."],
     excerpt_policy_version: EXCERPT_POLICY_VERSION,
     focus_policy_version: focusApplied ? EXCERPT_FOCUS_VERSION : null,
-    focus_check_applied: focusApplied,
+    focus_check_applied: focusApplied && inScope,
+    question_scope: scope ? { version: scope.version, in_scope: scope.in_scope, reason: scope.reason } : null,
     focus_diagnostics: focusApplied ? { checked_units: eligible.length,
       rejected_units: [...assessments.values()].filter(value => !value.accepted).length,
       scope_unconfirmed: [...assessments.values()].some(value => !value.scope.confirmed),
@@ -66,6 +73,8 @@ export function renderExcerpts(passages, candidates, rankings, policy = EXCERPT_
 
 export async function answerWithExcerpts(question, { retrieve, buildUnits, rank, signal }) {
   signal?.throwIfAborted();
+  // No search for a question that no excerpt could answer.
+  if (!assessQuestionScope(question).in_scope) return renderExcerpts([], [], [], EXCERPT_POLICY, question);
   const passages = await retrieve(question);
   signal?.throwIfAborted();
   const candidates = buildUnits(passages);
