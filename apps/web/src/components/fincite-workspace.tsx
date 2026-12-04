@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
 import { isChatAnswer, type ChatAnswer } from "@/lib/chat-types";
 import { previewExamples, type PreviewExample } from "@/lib/preview-examples";
 import styles from "./fincite-workspace.module.css";
@@ -92,6 +92,7 @@ export default function FinCiteWorkspace() {
   const [question, setQuestion] = useState("");
   const [turns, setTurns] = useState<Turn[]>([]);
   const [pending, setPending] = useState(false);
+  const refocusAfterAnswer = useRef(false);
   const [error, setError] = useState("");
   const [submittedQuestion, setSubmittedQuestion] = useState("");
   const [copied, setCopied] = useState<number | null>(null);
@@ -112,6 +113,15 @@ export default function FinCiteWorkspace() {
   useEffect(() => {
     if (turns.length || pending || error) end.current?.scrollIntoView({ behavior: "auto", block: "nearest" });
   }, [turns.length, pending, error]);
+  useEffect(() => {
+    // The box is disabled while a question is being answered, so it loses focus. Put the
+    // cursor back for the next question, but only with a mouse or trackpad: on a phone,
+    // focusing would open the keyboard over the answer.
+    if (pending || !refocusAfterAnswer.current) return;
+    refocusAfterAnswer.current = false;
+    if (window.matchMedia("(pointer: fine)").matches && document.activeElement === document.body)
+      input.current?.focus();
+  }, [pending]);
 
   function reset() {
     requestId.current += 1;
@@ -138,7 +148,14 @@ export default function FinCiteWorkspace() {
   }
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (question.trim() && !pending) refocusAfterAnswer.current = true;
     void ask(question);
+  }
+  function handleQuestionKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
+    // Enter sends; Shift+Enter adds a new line. Skip while an input method is still composing text.
+    if (event.key !== "Enter" || event.shiftKey || event.nativeEvent.isComposing) return;
+    event.preventDefault();
+    event.currentTarget.form?.requestSubmit();
   }
   async function ask(value: string) {
     const text = value.trim();
@@ -593,6 +610,8 @@ export default function FinCiteWorkspace() {
               maxLength={1000}
               value={question}
               onChange={(event) => setQuestion(event.target.value)}
+              onKeyDown={handleQuestionKeyDown}
+              enterKeyHint="send"
               placeholder="Ask about credit cards, reports, or your consumer rights…"
               aria-describedby="composer-note"
               disabled={pending}
